@@ -1,0 +1,243 @@
+.socials .theme-toggle {
+  border-radius: 50%;
+  width: 38px;
+  min-height: 38px;
+  color: inherit;
+  border: 1px solid #ffffff46;
+  background: #ffffff08;
+}
+.theme-toggle svg {
+  transition: transform 300ms ease;
+}
+.theme-toggle:hover svg {
+  transform: rotate(25deg);
+}
+.socials .theme-toggle:hover {
+  color: var(--red);
+  border-color: currentColor;
+}
+:root:not([data-theme="light"]) .theme-toggle svg:last-child,
+:root[data-theme="light"] .theme-toggle svg:first-child {
+  display: none;
+}
+
+:root[data-theme="light"] {
+  --ink: #faf6ef;
+  --white: #20191b;
+  --red: #bf182b;
+  color-scheme: light;
+}
+[data-theme="light"] header {
+  background: linear-gradient(#fffcf7ee, #f9f4edb8);
+  border-color: #34181725;
+}
+[data-theme="light"] header.solid {
+  background: #fffaf2f7;
+}
+[data-theme="light"] .brand span {
+  border-color: #35272c44;
+}
+[data-theme="light"] .socials .theme-toggle {
+  border-color: #40263144;
+  background: #fff9;
+}
+[data-theme="light"] .socials button:hover,
+[data-theme="light"] nav .current {
+  color: #171317;
+}
+[data-theme="light"] nav {
+  color: #52474b;
+}
+[data-theme="light"] .universe,
+[data-theme="light"] .space {
+  background: #ede5dc;
+}
+[data-theme="light"] .hero {
+  background: radial-gradient(
+    ellipse at 48% 36%,
+    #fffefa 10%,
+    #f8f3ea 65%,
+    #e8dfd6
+  );
+}
+[data-theme="light"] .hero::before {
+  background: radial-gradient(ellipse at 50% 60%, #ffb5a666, transparent 62%);
+}
+[data-theme="light"] .hero .shadow {
+  opacity: 0.46;
+}
+[data-theme="light"] .tag {
+  color: #fff9ef;
+}
+[data-theme="light"] .track i {
+  border-left-color: #2a2024;
+}
+[data-theme="light"] :is(.scroll, .play) {
+  color: #372c30;
+}
+[data-theme="light"] :is(.play, .scroll, nav a, nav button):hover {
+  color: var(--red);
+}
+[data-theme="light"] .dots {
+  background-image: radial-gradient(circle, #282023 2px, transparent 2.6px);
+}
+[data-theme="light"] .embers i {
+  background: #f84924;
+  box-shadow: 0 0 5px #fc452979;
+}
+[data-theme="light"] .stack-world {
+  background: linear-gradient(#faf7f4 60%, #eee7e4);
+}
+[data-theme="light"] .stack-world::before {
+  background: linear-gradient(transparent, #faf7f4);
+}
+[data-theme="light"] .backdrop {
+  background: url("/sunrise.webp") center -7svh / 100% 100% no-repeat;
+  mask-image: linear-gradient(black 80%, transparent 93%);
+}
+[data-theme="light"] .backdrop::after,
+[data-theme="light"] .stars {
+  display: none;
+}
+[data-theme="light"] .trail {
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+}
+[data-theme="light"] .portrait {
+  filter: drop-shadow(0 6px 16px #49304228);
+}
+[data-theme="light"] .portrait svg {
+  mask-image: linear-gradient(black 71%, #000b 79%, transparent 90%);
+}
+[data-theme="light"] .heading {
+  color: #251f26;
+}
+[data-theme="light"] .heading h2 {
+  text-shadow: 0 1px 8px #fffc;
+}
+[data-theme="light"] .block {
+  background: linear-gradient(145deg, #fff 18%, #fcfaf9 48%, #eeeef4);
+  color: #1e202b;
+  border: 1px solid white;
+  box-shadow:
+    inset 2px 1px 3px white,
+    inset -2px -2px 5px #70697e12,
+    0 14px 20px -8px #45374435,
+    0 24px 32px -16px #66414542;
+}
+[data-theme="light"] .block::before {
+  background: linear-gradient(
+    105deg,
+    #c5c2cc,
+    #fdfaf8 42%,
+    #dddae0 72%,
+    #adaab6
+  );
+  border-bottom: 1px solid #aaa4ae88;
+}
+[data-theme="light"] .block:hover {
+  border-color: #fe8a6c;
+}
+[data-theme="light"] .block span {
+  font-weight: 600;
+}
+[data-theme="light"] .symbol {
+  filter: drop-shadow(0 2px 2px #24152f12);
+}
+[data-theme="light"] .symbol[data-logo^="adobe"] {
+  background: #171433;
+  border-radius: 20%;
+  padding: 5%;
+}
+[data-theme="light"] .symbol[data-logo="javascript"] {
+  background: #23232d;
+}
+[data-theme="light"] .symbol[data-logo="python"] i {
+  background-color: #2c6ca1 !important;
+}
+[data-theme="light"] .symbol[data-logo="react"] i {
+  background-color: #008ab3 !important;
+}
+[data-theme="light"] .symbol[data-logo="linux"] i {
+  background-color: #292737 !important;
+}
+[data-theme="light"] .passing {
+  display: none;
+}
+[data-theme="light"] .switch,
+[data-theme="light"] .up {
+  background: #ffffffec;
+  border-color: #fff;
+  color: #534f59;
+  box-shadow: 0 5px 24px #422f381f;
+}
+[data-theme="light"] .switch button[aria-pressed="true"] {
+  color: #ba1325;
+}
+@media (max-aspect-ratio: 9/5) {
+  [data-theme="light"] .backdrop {
+    background-size: auto 100%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  [data-theme="light"] .backdrop {
+    background-size: auto 78%;
+    background-position: center 21%;
+    mask-image: linear-gradient(transparent 6%, black 20% 72%, transparent 82%);
+  }
+  [data-theme="light"] .stack-world {
+    background: linear-gradient(#faf7f4 60%, #e3e1e5);
+  }
+}
+[data-theme="light"] dialog {
+  background: #fffaf3;
+  border-color: #35232733;
+}
+[data-theme="light"] dialog a {
+  border-color: #35232733;
+}
+[data-theme="light"] dialog::backdrop {
+  background: #3a202970;
+}
+
+@media (max-width: 760px) {
+  .socials {
+    gap: 7px;
+  }
+  .socials .theme-toggle {
+    width: 34px;
+    min-height: 34px;
+  }
+  [data-theme="light"] .dots {
+    background-image: radial-gradient(circle, #282023 1.5px, transparent 2px);
+  }
+}
+@media (max-width: 540px) {
+  nav a[href="/resume.pdf"] {
+    display: none;
+  }
+  nav {
+    gap: 12px;
+    letter-spacing: 0.08em;
+  }
+  header {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 380px) {
+  nav button {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .brand svg {
+    width: 65px;
+  }
+  nav {
+    font-size: 11px;
+    gap: 9px;
+  }
+  .socials {
+    gap: 4px;
+  }
+}

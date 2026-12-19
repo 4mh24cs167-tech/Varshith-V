@@ -1,0 +1,230 @@
+"use client";
+
+import { useRef, useState, useLayoutEffect } from "react";
+import { ArrowDown, ArrowRight, RotateCcw } from "lucide-react";
+import JourneyArt from "./JourneyArt";
+
+const schools = [
+  ["10th standard", "Jnana Bandhu Vidyashala, Pandavapura", "94.72", "%"],
+  ["Pre-university", "Sri Ramakrishna Vidyashala, Mysuru", "93.83", "%"],
+  [
+    "B.E. in Computer Science and Engineering",
+    "Maharaja Institute of Technology Mysore",
+    "8.74",
+    "CGPA",
+  ],
+];
+const chapters = [
+  { name: "Education", action: "Beyond the code" },
+  {
+    name: "Volleyball",
+    action: "Serve the ball",
+    words: ["Serve", "Set", "Spike"],
+  },
+  {
+    name: "Hockey",
+    action: "Shoot at goal",
+    words: ["Dribble", "Pass", "Strike"],
+  },
+  {
+    name: "Gaming",
+    action: "Light up the controls",
+    words: ["Play", "Pause", "Replay"],
+  },
+];
+
+function Education({ ready }) {
+  const line = useRef(null);
+  useLayoutEffect(() => {
+    if (!ready || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const labels = [...line.current.querySelectorAll("[data-grade]")];
+    const start = performance.now();
+    let frame;
+    function count(now) {
+      const elapsed = now - start;
+      labels.forEach((label, i) => {
+        const grade = label.dataset.grade;
+        const t = Math.min(1, Math.max(0, (elapsed - 180 - i * 210) / 760));
+        label.textContent = (Number(grade) * (1 - (1 - t) ** 3)).toFixed(
+          grade.split(".")[1].length,
+        );
+      });
+      if (elapsed < 1360) frame = requestAnimationFrame(count);
+    }
+    frame = requestAnimationFrame(count);
+    return () => cancelAnimationFrame(frame);
+  }, [ready]);
+  return (
+    <ol className="school-line" ref={line}>
+      {schools.map(([course, school, grade, unit], i) => (
+        <li key={course} style={{ "--order": i }}>
+          <div>
+            <b>{course}</b>
+            <span>{school}</span>
+          </div>
+          <strong aria-label={grade + " " + unit}>
+            <span data-grade={grade}>{grade}</span>
+            <small>{unit}</small>
+          </strong>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default function Journey() {
+  const root = useRef(null),
+    move = useRef(null),
+    touch = useRef(null);
+  const [step, setStep] = useState(0),
+    [ready, setReady] = useState(false),
+    [replay, setReplay] = useState(0);
+  useLayoutEffect(() => {
+    const el = root.current,
+      stage = el.querySelector(".journey-stage");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let top, interval, active;
+    function read() {
+      if (reduced.matches) return;
+      const p = (scrollY - top) / interval;
+      const next = Math.min(chapters.length - 1, Math.max(0, Math.round(p)));
+      if (next === active) return;
+      active = next;
+      setStep(next);
+      setReplay(0);
+    }
+    function measure() {
+      top = el.offsetTop;
+      interval = Math.max(
+        1,
+        (el.offsetHeight - stage.offsetHeight) / (chapters.length - 1),
+      );
+      read();
+    }
+    function keys(e) {
+      if (
+        document.querySelector("dialog[open]") ||
+        !["ArrowLeft", "ArrowRight"].includes(e.key)
+      )
+        return;
+      if (
+        Math.abs(stage.getBoundingClientRect().top) >
+        stage.offsetHeight * 0.25
+      )
+        return;
+      const active = stage.querySelector('[aria-current="step"]');
+      e.preventDefault();
+      move.current(
+        Number(active.dataset.step) + (e.key === "ArrowLeft" ? -1 : 1),
+      );
+    }
+    move.current = (i) => {
+      const n = Math.max(0, Math.min(chapters.length - 1, i));
+      if (reduced.matches) {
+        active = n;
+        setStep(n);
+        return;
+      }
+      const far = Math.abs(scrollY - top - n * interval) > interval * 1.3;
+      scrollTo({
+        top: top + n * interval,
+        behavior: far ? "instant" : "smooth",
+      });
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(el);
+    resize.observe(el.parentElement);
+    const observe = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setReady(true);
+          observe.disconnect();
+        }
+      },
+      { threshold: 0.33 },
+    );
+    observe.observe(stage);
+    measure();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("keydown", keys);
+    reduced.addEventListener("change", measure);
+    return () => {
+      resize.disconnect();
+      observe.disconnect();
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("keydown", keys);
+      reduced.removeEventListener("change", measure);
+    };
+  }, []);
+  const current = chapters[step];
+  const act = () => (step ? setReplay((n) => n + 1) : move.current(1));
+  return (
+    <section
+      id="journey"
+      ref={root}
+      className={ready ? "journey-ready" : ""}
+      aria-label="Education and beyond the code"
+    >
+      <div
+        className="journey-stage"
+        data-page={step}
+        onTouchStart={(e) => {
+          touch.current = e.touches[0];
+        }}
+        onTouchEnd={(e) => {
+          if (!touch.current) return;
+          const dx = touch.current.clientX - e.changedTouches[0].clientX,
+            dy = touch.current.clientY - e.changedTouches[0].clientY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > 1.7 * Math.abs(dy))
+            move.current(step + Math.sign(dx));
+          touch.current = null;
+        }}
+      >
+        <div className="journey-copy">
+          <div key={step} aria-live="polite" aria-atomic="true">
+            <small className="scene-label">
+              <i />
+              {step ? "Beyond the code" : "My journey"}
+            </small>
+            <h2>
+              {current.name}
+              <span>.</span>
+            </h2>
+            {step === 0 ? (
+              <Education ready={ready} />
+            ) : (
+              <p className="action-words">
+                {current.words.map((w) => (
+                  <span key={w}>{w}</span>
+                ))}
+              </p>
+            )}
+          </div>
+          <button className="journey-action" onClick={act}>
+            {current.action}
+            {step ? <RotateCcw size={16} /> : <ArrowRight size={17} />}
+          </button>
+        </div>
+        <JourneyArt step={step} ready={ready} replay={replay} />
+        <div className="journey-nav">
+          <div role="group" aria-label="Journey stops">
+            {chapters.map((c, i) => (
+              <button
+                key={c.name}
+                data-step={i}
+                onClick={() => move.current(i)}
+                aria-current={step === i ? "step" : undefined}
+              >
+                <i /> {c.name}
+              </button>
+            ))}
+          </div>
+          <a href="#contact" aria-label="Go to contact">
+            <span>Contact</span> <ArrowDown size={17} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,21 @@
+# Next.js and local configuration
+.next/
+out/
+node_modules/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel/
+
+# Local source media, screenshots and preview exports
+/flow/
+/previous-intro/
+/previews/
+/proofs/
+/*.mp4
+/film/art/
+/film/trackPortrait.mjs
+/public/work/*
+!/public/work/reliefchain.png
+!/public/work/stride.webp
+/public/fame/hall.webp

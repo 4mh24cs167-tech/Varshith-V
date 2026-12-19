@@ -1,0 +1,420 @@
+#about {
+  --paper: #080608;
+  --muted: #c6bfc2;
+  --line: #fff3;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  background: var(--paper);
+  padding: max(105px, 13svh) 0 max(48px, 6svh) 7vw;
+}
+[data-theme="light"] #about {
+  --paper: #fbf6ee;
+  --muted: #55494b;
+  --line: #382c2c42;
+}
+.studio {
+  position: absolute;
+  inset: 0 0 0 37%;
+  z-index: -1;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #0002 15%, black 36%);
+}
+.studio > div {
+  height: 100%;
+  background: url(/studio-dark.webp) 74% 50% / cover no-repeat;
+}
+[data-theme="light"] .studio > div {
+  background-image: url(/studio-day.webp);
+}
+#about > .up {
+  background: #110c0eaa;
+  color: white;
+}
+#about > .up:hover {
+  color: #ff5550;
+}
+.bio {
+  width: min(39vw, 690px);
+}
+.bio small {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
+.bio small i {
+  width: 44px;
+  height: 2px;
+  background: var(--red);
+}
+.bio h2 {
+  text-transform: uppercase;
+  font-size: clamp(76px, min(9.25vw, 17svh), 168px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  margin: 0.14em 0 0.23em -0.035em;
+}
+.bio h2 span {
+  color: var(--red);
+}
+.bio > p,
+.awards p {
+  font:
+    400 clamp(15px, 1.2vw, 21px)/1.6 Arial,
+    sans-serif;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.bio > p + p {
+  margin-top: 0.85em;
+}
+.bio .intro {
+  font:
+    600 clamp(24px, 2.12vw, 40px)/1.16 Barlow,
+    sans-serif;
+  color: var(--white);
+  text-wrap: balance;
+}
+.intro a {
+  gap: 2px;
+  color: var(--red);
+  white-space: nowrap;
+}
+.intro a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.figures {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(16px, 3svh, 32px);
+  margin-top: clamp(23px, 4svh, 48px);
+}
+.figures > div,
+.awards-open {
+  text-transform: uppercase;
+  font-size: clamp(12px, 1vw, 17px);
+  letter-spacing: 0.13em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.figures b {
+  display: block;
+  font-size: clamp(36px, 3.5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.awards-open {
+  height: 46px;
+  border-bottom: 1px solid var(--red);
+  color: var(--white);
+}
+.awards-open svg {
+  color: var(--red);
+}
+.awards {
+  width: 510px;
+}
+.awards > div {
+  width: min(510px, 100%);
+  padding: clamp(22px, 3.3vw, 46px);
+}
+.awards h2 {
+  font-size: clamp(48px, 6vw, 82px);
+  margin: 0.15em 0 0.35em;
+}
+.awards ul {
+  margin: 0;
+  padding: 0;
+}
+.awards li {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 0;
+  font-size: clamp(19px, 2vw, 24px);
+}
+.awards li svg {
+  color: var(--red);
+  flex: none;
+}
+.awards li strong {
+  color: var(--red);
+  margin-left: auto;
+  font-size: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.awards h3 {
+  font-size: 22px;
+  margin: 16px 0 8px;
+}
+.awards p {
+  font-size: 14px;
+}
+.awards li p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+@media (max-width: 980px) {
+  #about {
+    padding-left: 5vw;
+  }
+  .bio {
+    width: 43vw;
+  }
+  .studio {
+    left: 41%;
+  }
+  .figures > div,
+  .awards-open {
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  #about {
+    --shot: min(82vw, 56svh);
+    align-content: start;
+    padding: calc(var(--shot) + 24px) 7vw 70px;
+  }
+  .studio {
+    inset: 0 0 auto;
+    height: calc(var(--shot) + 96px);
+    mask-image: linear-gradient(black 60%, transparent 86%);
+  }
+  .studio > div {
+    background-position: center 50%;
+  }
+  .bio {
+    width: 100%;
+  }
+  .bio h2 {
+    font-size: min(19vw, 115px);
+  }
+  .bio small {
+    font-size: 11px;
+    gap: 12px;
+  }
+  .bio .intro {
+    font-size: clamp(23px, 5vw, 30px);
+  }
+  .figures > div,
+  .awards-open {
+    font-size: clamp(11px, 2.8vw, 14px);
+  }
+  #about > .up {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .awards li {
+    gap: 8px;
+  }
+  .awards li svg {
+    display: none;
+  }
+  .figures > div,
+  .awards-open {
+    letter-spacing: 0.045em;
+  }
+}
+
+.desk-frame {
+  display: none;
+}
+
+/* Pull the live platform scene back onto the studio monitor. The normal
+   About layout remains the fallback on browsers without scroll timelines. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .universe {
+      height: 500svh;
+    }
+    #about {
+      margin-top: -100svh;
+      background: transparent;
+      pointer-events: none;
+    }
+    #about > .studio {
+      display: none;
+    }
+    #about:not([inert]) :is(.bio, .up) {
+      pointer-events: auto;
+    }
+    .desk-frame {
+      display: block;
+      position: absolute;
+      inset: 50% 0 0;
+      --shot: min(82vw, 56svh);
+      background: var(--ink);
+      transform-origin: calc(50% + var(--screen-x)) calc(50% + var(--screen-y));
+      pointer-events: none;
+      isolation: isolate;
+    }
+    .desk-frame,
+    .monitor,
+    .monitor :is(.up, .switch, .passing),
+    .bio,
+    .bio > *,
+    #about > .up {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 314svh 388svh;
+      animation-timing-function: cubic-bezier(0.42, 0, 0.14, 1);
+    }
+    .desk-frame {
+      animation-name: desk-camera, expose-studio;
+      animation-range:
+        314svh 388svh,
+        301svh 303svh;
+    }
+    .monitor {
+      animation-name: screen-camera, frame-screen;
+      animation-range:
+        314svh 388svh,
+        303svh 329svh;
+      animation-timing-function: cubic-bezier(0.42, 0, 0.14, 1), ease-in-out;
+    }
+    .monitor :is(.up, .switch, .passing) {
+      animation-name: controls-out;
+      animation-range: 302svh 321svh;
+    }
+    .bio {
+      animation-name: hold-copy;
+      animation-range: 300svh 400svh;
+      animation-timing-function: linear;
+    }
+    .bio > *,
+    #about > .up {
+      animation-name: slide-copy;
+      animation-range: calc(346svh + var(--beat, 0svh))
+        calc(379svh + var(--beat, 0svh));
+      animation-timing-function: cubic-bezier(0.2, 0.65, 0.22, 1);
+    }
+    .bio h2 {
+      animation-name: reveal-title;
+      --beat: 3svh;
+    }
+    .bio .intro {
+      --beat: 8svh;
+    }
+    .bio p:nth-of-type(2) {
+      --beat: 11svh;
+    }
+    .bio p:nth-of-type(3) {
+      --beat: 14svh;
+    }
+    .bio .figures,
+    #about > .up {
+      --beat: 19svh;
+    }
+  }
+}
+@keyframes expose-studio {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes desk-camera {
+  from {
+    transform: translate3d(
+        calc(-1 * var(--screen-x)),
+        calc(-1 * var(--screen-y)),
+        0
+      )
+      scale(var(--zoom));
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes screen-camera {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  67% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--screen-x), var(--screen-y), 0)
+      scale(var(--screen-scale));
+  }
+}
+@keyframes frame-screen {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(
+      var(--crop-x) var(--crop-y),
+      calc(100% - var(--crop-x)) var(--bezel-top),
+      calc(100% - var(--crop-x)) calc(100% - var(--bezel-bottom)),
+      var(--crop-x) calc(100% - var(--crop-y))
+    );
+  }
+}
+@keyframes controls-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hold-copy {
+  from {
+    transform: translateY(-100svh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes slide-copy {
+  from {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-title {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-0.35em);
+  }
+  to {
+    clip-path: inset(0 -2% 0 0);
+    transform: none;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference) {
+    .portrait svg {
+      animation: portrait-frame auto ease-in-out both;
+      animation-timeline: scroll(root block);
+      animation-range: 303svh 329svh;
+    }
+  }
+}
+@keyframes portrait-frame {
+  to {
+    transform: translateY(3%) scale(0.79);
+  }
+}

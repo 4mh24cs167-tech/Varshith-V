@@ -1,0 +1,390 @@
+#contact {
+  --soft: #c8babc;
+  --edge: #fff4;
+  --trace: #ff5348;
+  --curtain: #09070a;
+  --flare: #af151a62;
+  --credit-height: clamp(76px, 10svh, 120px);
+  --header-height: clamp(68px, 9svh, 100px);
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr var(--credit-height);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 49% 70% at 50% 61%, var(--flare), transparent),
+    var(--curtain);
+}
+[data-theme="light"] #contact {
+  --curtain: #fff8ee;
+  --flare: #ff67555c;
+  --soft: #664646;
+  --edge: #4b231e42;
+  --trace: #c52026;
+}
+.end-poster {
+  position: absolute;
+  inset: var(--header-height) 0 var(--credit-height);
+  text-align: center;
+  overflow: clip;
+}
+.end-label {
+  justify-content: center;
+  margin: 2.65svh auto 1.5svh;
+}
+#final-title {
+  font-size: min(18.5vw, 24.5svh);
+  line-height: 0.82;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--white);
+  font-weight: 700;
+  margin-left: -0.035em;
+}
+#final-title span {
+  background: linear-gradient(#ff5141 16%, #f3112a 70%, #970418);
+  color: transparent;
+  background-clip: text;
+}
+[data-theme="light"] #final-title span {
+  background-image: linear-gradient(#df3422, #b00823);
+}
+.end-person {
+  width: min(42vw, 70svh);
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  translate: -46% 0;
+  pointer-events: none;
+  filter: drop-shadow(-2px 1px 1px #ff5a40) drop-shadow(5px 0 9px #f20b25a3);
+}
+.end-person img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mask-image: linear-gradient(#000 0 calc(50svh - 7svh), transparent 51svh);
+}
+.end-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 6.5% 5svh;
+  align-self: end;
+  gap: 20px;
+}
+.end-email {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1svh;
+}
+.end-email small,
+.closing-credits small {
+  color: var(--soft);
+  font-size: clamp(10px, 0.92vw, 16px);
+  letter-spacing: 0.18em;
+}
+.end-email a {
+  font-size: clamp(21px, 2.34vw, 45px);
+  gap: 9px;
+  letter-spacing: -0.02em;
+}
+.end-email a svg {
+  width: 0.8em;
+  color: var(--trace);
+}
+.end-email button,
+.closing-credits a {
+  min-height: 40px;
+  color: var(--soft);
+  font-size: clamp(12px, 1vw, 18px);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  gap: 10px;
+}
+.end-email button:hover,
+.closing-credits a:hover {
+  color: var(--trace);
+}
+.end-links {
+  width: clamp(175px, 18vw, 365px);
+}
+.end-links a {
+  display: flex;
+  justify-content: start;
+  gap: 13px;
+  min-height: clamp(42px, 6svh, 75px);
+  border-top: 1px solid var(--edge);
+  font-size: clamp(17px, 1.55vw, 29px);
+}
+.end-links a svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+}
+.end-links a svg:last-child {
+  margin-left: auto;
+  color: var(--trace);
+}
+.closing-credits {
+  grid-row: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--gap);
+  position: relative;
+  border-top: 1px solid var(--edge);
+  background: var(--curtain);
+}
+.closing-credits > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.closing-credits strong {
+  font-size: clamp(16px, 1.36vw, 25px);
+  font-weight: 600;
+}
+.closing-credits a svg {
+  color: var(--trace);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #contact:not(.on-screen) > * {
+    opacity: 0;
+  }
+  #contact.on-screen .end-label,
+  #contact.on-screen h2 {
+    animation: final-text 0.94s cubic-bezier(0.19, 0.73, 0.23, 1) both;
+  }
+  #contact.on-screen .end-person {
+    animation: final-pose 1.05s 0.09s cubic-bezier(0.19, 0.68, 0.25, 1) both;
+  }
+  #contact.on-screen .end-email,
+  #contact.on-screen .end-links a {
+    animation: final-text 0.58s 0.54s ease-out both;
+  }
+  #contact.on-screen .end-links a:nth-child(1) {
+    animation-delay: 0.72s;
+  }
+  #contact.on-screen .end-links a:nth-child(2) {
+    animation-delay: 0.84s;
+  }
+  #contact.on-screen .end-links a:nth-child(3) {
+    animation-delay: 0.96s;
+  }
+  #contact.on-screen .closing-credits > * {
+    animation: roll-credit 0.86s 1.15s ease-out both;
+  }
+  #contact.on-screen .closing-credits > div:nth-child(2) {
+    animation-delay: 1.35s;
+  }
+  #contact.on-screen .closing-credits > a {
+    animation-delay: 1.55s;
+  }
+}
+@keyframes final-text {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes final-pose {
+  from {
+    opacity: 0;
+    transform: scale(0.91) translateY(4%);
+    transform-origin: 50% 0;
+  }
+  to {
+    transform-origin: 50% 0;
+  }
+}
+@keyframes roll-credit {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (max-aspect-ratio: 11/10),
+  (max-width: 720px) and (orientation: portrait) {
+  #contact {
+    --credit-height: clamp(58px, 8.4svh, 90px);
+    --header-height: max(66px, 9svh);
+  }
+  .end-poster {
+    bottom: calc(27svh + var(--credit-height));
+  }
+  .end-label {
+    margin: 2.4svh 0 1.75svh;
+  }
+  #final-title {
+    font-size: min(21vw, 14.7svh);
+  }
+  .end-person {
+    top: min(44%, 50vw);
+    bottom: 0;
+    overflow: clip;
+    mask-image: linear-gradient(black 81%, transparent);
+    width: min(72vw, 45svh);
+  }
+  .end-person img {
+    mask-image: none;
+  }
+  .end-actions {
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 6%;
+    height: 27svh;
+    gap: 0.8svh;
+  }
+  .end-email {
+    gap: 0;
+    align-items: center;
+  }
+  .end-email small {
+    display: none;
+  }
+  .end-email a {
+    font-size: min(7.9vw, 4.3svh);
+  }
+  .end-email button {
+    min-height: 36px;
+  }
+  .end-links {
+    display: flex;
+    width: min(100%, 520px);
+    justify-content: space-between;
+    border-block: 1px solid var(--edge);
+  }
+  .end-links a {
+    border: 0;
+    gap: 6px;
+    font-size: clamp(14px, 3.6vw, 22px);
+    min-height: 6svh;
+  }
+  .end-links a svg {
+    width: 15px;
+  }
+  .end-links a svg:last-child {
+    display: none;
+  }
+  .closing-credits > div {
+    flex-direction: column;
+    gap: 3px;
+    align-items: start;
+  }
+  .closing-credits small {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .closing-credits strong {
+    font-size: 15px;
+  }
+  .closing-credits a {
+    font-size: 10px;
+    gap: 3px;
+    letter-spacing: 0.07em;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #contact {
+    --header-height: 52px;
+    --credit-height: 48px;
+  }
+  #final-title {
+    font-size: 21svh;
+  }
+  .end-actions {
+    margin: 0 4% 2svh;
+  }
+  .end-label {
+    margin: 1svh auto;
+    font-size: 10px;
+  }
+  .end-links {
+    width: 20vw;
+  }
+  .end-links a {
+    min-height: 8.6svh;
+    font-size: 14px;
+  }
+  .end-email {
+    gap: 0;
+  }
+  .end-email a {
+    font-size: 2.75vw;
+  }
+  .end-email button,
+  .closing-credits a {
+    font-size: 10px;
+    min-height: 27px;
+  }
+  .closing-credits > div {
+    gap: 5px;
+  }
+  .closing-credits small {
+    font-size: 8px;
+  }
+  .closing-credits strong {
+    font-size: 13px;
+  }
+}
+@media (min-width: 966px) {
+  nav {
+    gap: clamp(13px, 1.7vw, 42px);
+    font-size: clamp(12px, 0.91vw, 17px);
+    letter-spacing: 0.09em;
+  }
+}
+@media (min-width: 966px) and (max-width: 1120px) {
+  nav a[href="/resume.pdf"] {
+    display: none;
+  }
+}
+@media (max-width: 965px) {
+  nav {
+    gap: 14px;
+    letter-spacing: 0.06em;
+  }
+  nav a[href="#home"] {
+    display: none;
+  }
+}
+@media (max-width: 795px) {
+  nav {
+    gap: 10px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 650px) {
+  header nav a:is([href="#stack"], [href="#about"], [href="#vovalyx"]) {
+    display: none;
+  }
+  header nav {
+    gap: clamp(8px, 3vw, 19px);
+    font-size: clamp(10px, 2.4vw, 12px);
+  }
+}
+@media (max-width: 365px) {
+  header nav a[href="#awards"] {
+    display: none;
+  }
+}
+.section-shortcuts {
+  display: none;
+}
+@media (max-width: 650px) {
+  .section-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 15px;
+  }
+  .section-shortcuts a {
+    min-height: 37px;
+    font-size: 15px;
+  }
+}

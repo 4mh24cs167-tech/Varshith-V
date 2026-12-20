@@ -1,10 +1,12 @@
 # Varshith V
 
-This standalone Next.js portfolio includes the walk-in, tech stack, About, Vovalyx, walking project gallery, Hall of Fame, education, hobbies and contact links. The parent directory still contains the original portfolio.
+This Next.js portfolio includes the walk-in, tech stack, About, Vovalyx, walking project gallery, Hall of Fame, education, hobbies and contact links.
 
 ## Local preview
 
-From the repository root, run `cd redesign`, `npm ci` and `npm run dev` with Node.js 22 or later. Open [the local portfolio](http://127.0.0.1:3001/). Run `npm run build` for production. Set the hosting project’s root directory to `redesign` and choose Next.js to serve this version. The main route uses the walking gallery. The car concept remains a separate preview at `/drive`.
+From the repository root, run `cd redesign`, `npm ci` and `npm run dev` with Node.js 22 or later. Open [the local portfolio](http://127.0.0.1:3001/). Run `npm run build` and `npm start` to preview a production server.
+
+Vercel uses the repository root and reads [vercel.json](../vercel.json). Its build sets `PORTFOLIO_EXPORT=1` to export the portfolio into `redesign/out`. Only the contents of this directory are served at the public URL.
 
 ## Motion and controls
 

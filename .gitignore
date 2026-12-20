@@ -9,3 +9,13 @@ verify.mjs
 .shots/
 _shot.mjs
 verify-gallery.mjs
+
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel/
+.reference-tools/
+artifacts/
+my-assets/
+tmp/

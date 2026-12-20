@@ -38,11 +38,11 @@ try {
   await page.getByLabel("Switch to dark mode").click();
   await at(3.48, "reverse");
   await at(3, "back");
-  await page.locator('nav [href="#about"]').click();
+  await page.locator('.primary-links [href="#about"]').click();
   await page.waitForTimeout(1900);
   await shot("end");
   assert.equal(
-    await page.locator("nav .current").getAttribute("href"),
+    await page.locator(".primary-links .current").getAttribute("href"),
     "#about",
   );
   await page.getByLabel("Switch to light mode").click();

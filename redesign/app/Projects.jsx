@@ -35,6 +35,34 @@ export default function Projects() {
     indexDialog.current.close();
     controller.current?.go((i + total) % total);
   }
+  function enterProject(event) {
+    const source = event.currentTarget.getBoundingClientRect();
+    const modal = zoom.current;
+    modal.showModal();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dest = modal.querySelector("img").getBoundingClientRect();
+    if (!dest.width || !dest.height) return;
+    const dx = source.left + source.width / 2 - dest.left - dest.width / 2;
+    const dy = source.top + source.height / 2 - dest.top - dest.height / 2;
+    const scale = Math.min(
+      source.width / dest.width,
+      source.height / dest.height,
+    );
+    modal.style.transformOrigin =
+      "50% " +
+      (dest.top + dest.height / 2 - modal.getBoundingClientRect().top) +
+      "px";
+    modal.animate(
+      [
+        {
+          transform:
+            "translate3d(" + dx + "px," + dy + "px,0) scale(" + scale + ")",
+        },
+        { transform: "none" },
+      ],
+      { duration: 610, easing: "cubic-bezier(.16,.8,.2,1)" },
+    );
+  }
   function dismiss(e) {
     if (e.target === e.currentTarget) e.currentTarget.close();
   }
@@ -95,11 +123,12 @@ export default function Projects() {
                 tabIndex={i === index ? 0 : -1}
                 aria-label={"Enlarge " + title + " screenshot"}
                 aria-haspopup="dialog"
-                onClick={() => zoom.current.showModal()}
+                onClick={enterProject}
               >
                 <img
                   alt=""
                   src={print(slug)}
+                  fetchPriority={i === index ? "auto" : "low"}
                   width="1600"
                   height="1000"
                   loading="lazy"
@@ -219,8 +248,12 @@ export default function Projects() {
           <a href={url} target="_blank" rel="noreferrer">
             {name} <ArrowUpRight size={19} />
           </a>
+          <p className="project-summary">{description}</p>
           <img
             src={print(id)}
+            width="1600"
+            height="1000"
+            style={{ height: "auto" }}
             alt={name + " website screenshot"}
             loading="lazy"
           />

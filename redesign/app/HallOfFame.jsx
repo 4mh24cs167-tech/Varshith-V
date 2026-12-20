@@ -10,6 +10,7 @@ import {
   List,
   X,
 } from "lucide-react";
+import AwardViewer from "./AwardViewer";
 import { achievements } from "./achievements";
 
 const total = achievements.length;
@@ -86,6 +87,7 @@ export default function HallOfFame() {
     index = useRef(null),
     details = useRef(null),
     touch = useRef(null);
+  const [inspecting, setInspecting] = useState(false);
   const [live, setLive] = useState(false);
   const [{ current, direction }, setSelection] = useState({
     current: 0,
@@ -128,6 +130,8 @@ export default function HallOfFame() {
         active = i;
       }
       if (near) {
+        for (const key of cache.keys())
+          if (Math.abs(key - achievements[i].art) > 1) cache.delete(key);
         warm(i);
         warm(i + 1);
       }
@@ -329,7 +333,10 @@ export default function HallOfFame() {
           <button
             className="fame-item"
             key={entry.name}
-            onClick={() => details.current.showModal()}
+            onClick={() => {
+              setInspecting(true);
+              details.current.showModal();
+            }}
             aria-haspopup="dialog"
           >
             <Turntable art={entry.art} direction={direction} live={live} />
@@ -420,6 +427,7 @@ export default function HallOfFame() {
       <dialog
         className="fame-modal fame-card"
         ref={details}
+        onClose={() => setInspecting(false)}
         aria-labelledby="honor-name"
         onClick={dismiss}
       >
@@ -432,7 +440,7 @@ export default function HallOfFame() {
             <X />
           </button>
           <small>Varshith V · Hall of Fame</small>
-          <img src={artPath(entry.art)} alt="" loading="lazy" />
+          {inspecting && <AwardViewer key={entry.art} art={entry.art} />}
           <span className="fame-rank">{entry.result}</span>
           <h3 id="honor-name">{entry.name}</h3>
           <p>{entry.detail}</p>

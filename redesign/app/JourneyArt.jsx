@@ -158,13 +158,23 @@ function Controller() {
 }
 
 const drawings = [Cap, Volleyball, Hockey, Controller];
-export default function JourneyArt({ step, ready, replay }) {
+export default function JourneyArt({ step, ready }) {
   const line = useRef(null),
     points = useRef(null),
     cache = useRef([]);
   useLayoutEffect(() => {
     if (!ready) return;
     const path = line.current;
+    if (step && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      path.ownerSVGElement.animate(
+        [
+          { opacity: 1, scale: "0.94" },
+          { opacity: 1, scale: "1", offset: 0.6 },
+          { opacity: 0, scale: "1.27" },
+        ],
+        { duration: 870 },
+      );
+    }
     const end = (cache.current[step] ??= sample(outlines[step]));
     const from = points.current;
     if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -226,7 +236,7 @@ export default function JourneyArt({ step, ready, replay }) {
         fill="url(#ink-tint)"
       />
       <g key={step} className="drawing-detail">
-        <g key={replay} style={{ "--wait": replay ? "0s" : ".55s" }}>
+        <g style={{ "--wait": ".55s" }}>
           <Detail />
         </g>
       </g>

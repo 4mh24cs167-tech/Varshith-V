@@ -56,7 +56,10 @@ export function drawStudio(reel) {
     if (last === p) return;
     last = p;
     copy.inert = p < 0.69;
-    if (p === 0) return;
+    if (p === 0) {
+      context.clearRect(0, 0, width, height);
+      return;
+    }
     const ctx = context;
     const light = document.documentElement.dataset.theme === "light";
     const form = smooth((p - 0.19) / 0.2);
@@ -68,7 +71,7 @@ export function drawStudio(reel) {
     // A projected wire surface continues beneath the portrait after the
     // wordmark has formed. It only redraws when the scroll position changes.
     const phase = p * 7;
-    const rows = 44;
+    const rows = width < 700 ? 26 : 44;
     const amp = Math.min(height * 0.16, width * 0.19);
     for (let row = 0; row < rows; row++) {
       const depth = row / rows;
@@ -99,6 +102,23 @@ export function drawStudio(reel) {
     if (p < 0.49 && points.length) {
       const fade = 1 - smooth((p - 0.395) / 0.07);
       ctx.globalAlpha = fade;
+      const code = [
+        "const",
+        "</>",
+        "=>",
+        "{ }",
+        "async",
+        "()",
+        "git",
+        "++",
+        "&&",
+        "[ ]",
+        "fn",
+        "0x",
+      ];
+      ctx.font = (width < 700 ? 11 : 14) + "px monospace";
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
       for (let i = 0; i < points.length; i++) {
         const dot = points[i];
         const f = smooth((p - 0.145 - 0.067 * dot.a - 0.035 * dot.x) / 0.17);
@@ -121,7 +141,14 @@ export function drawStudio(reel) {
             : light
               ? "#423539"
               : "#fff3db";
-        ctx.fillRect(x, y, r, r);
+        if (f < 0.94 && i % (width < 700 ? 22 : 12) === 0) {
+          ctx.globalAlpha = fade * Math.min(1, (1 - f) * 4);
+          ctx.shadowColor = light ? "#c4331f" : "#ff4529";
+          ctx.shadowBlur = 5;
+          ctx.fillText(code[(i / (width < 700 ? 22 : 12)) % code.length], x, y);
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = fade;
+        } else ctx.fillRect(x, y, r, r);
       }
     }
     ctx.globalAlpha = 1;
@@ -137,7 +164,7 @@ export function drawStudio(reel) {
     }
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const ratio = Math.min(1.5, devicePixelRatio);
+    const ratio = Math.min(1.4, 1550 / width, devicePixelRatio);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);

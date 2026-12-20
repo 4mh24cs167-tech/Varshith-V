@@ -1,0 +1,135 @@
+.end-buttons {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.65vw, 30px);
+}
+.end-email .send-cta,
+.message-dialog .send-cta {
+  font:
+    600 clamp(13px, 1vw, 17px) Barlow,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: white;
+}
+.end-email .send-cta:hover {
+  color: white;
+}
+#contact .message-dialog {
+  width: min(510px, calc(100vw - 24px));
+  max-width: 100%;
+  max-height: 92dvh;
+  color: var(--white);
+  background: var(--curtain);
+  border: 1px solid var(--edge);
+  border-top: 3px solid var(--red);
+  overscroll-behavior: contain;
+}
+.message-dialog[open] {
+  animation: message-entry 0.35s cubic-bezier(0.17, 0.8, 0.32, 1) both;
+}
+@keyframes message-entry {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+.message-dialog > div {
+  width: 100%;
+  padding: clamp(24px, 4vw, 40px);
+}
+.message-dialog small {
+  color: var(--soft);
+}
+#contact .message-dialog h2 {
+  font-size: clamp(46px, 7svh, 68px);
+  margin: 12px 0 22px;
+  animation: none;
+}
+.message-dialog form,
+.message-dialog label,
+.message-sent {
+  display: grid;
+  gap: 15px;
+}
+.message-dialog label {
+  gap: 6px;
+  font:
+    600 16px Barlow,
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+.message-dialog input:not([hidden]),
+.message-dialog textarea {
+  display: block;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  width: 100%;
+  padding: 12px;
+  color: var(--white);
+  background: color-mix(in srgb, var(--white) 4%, var(--curtain));
+  font:
+    16px/1.35 Arial,
+    sans-serif;
+  resize: vertical;
+}
+.message-dialog textarea {
+  min-height: 85px;
+  max-height: 35svh;
+}
+.message-dialog textarea::placeholder {
+  color: var(--soft);
+}
+.message-dialog .send-cta {
+  min-height: 46px;
+  font-size: 16px;
+}
+.message-dialog .send-cta:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.message-dialog .form-feedback,
+.message-sent p {
+  color: var(--soft);
+  font:
+    14px/1.45 Arial,
+    sans-serif;
+}
+.message-dialog form a {
+  min-height: 36px;
+  font-size: 17px;
+}
+.message-sent > svg {
+  color: var(--trace);
+  width: 36px;
+}
+@media (max-width: 720px), (max-aspect-ratio: 11/10) {
+  .end-buttons {
+    margin: 4px auto;
+    gap: 15px;
+  }
+  .end-email .send-cta {
+    min-height: 35px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .end-email .send-cta {
+    font-size: 11px;
+    min-height: 32px;
+  }
+}
+@media (max-height: 650px) {
+  #contact .message-dialog > div {
+    padding: 19px 24px;
+  }
+  #contact .message-dialog h2 {
+    font-size: 36px;
+    margin: 7px 0 12px;
+  }
+  .message-dialog form {
+    gap: 9px;
+  }
+  .message-dialog form textarea {
+    height: 82px;
+  }
+}

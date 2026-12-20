@@ -44,11 +44,11 @@ function makeRenderer(canvas, video) {
   };
 }
 
-export default function Walk({ active, onFinish }) {
+export default function Walk({ active, loading, onFinish }) {
   const surface = useRef(null);
   const clip = useRef(null);
   useEffect(() => {
-    if (!active) return;
+    if (!active || loading) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches) return onFinish();
 
@@ -141,7 +141,7 @@ export default function Walk({ active, onFinish }) {
       video.onended = video.onerror = video.onwaiting = video.onplaying = null;
       video.pause();
     };
-  }, [active, onFinish]);
+  }, [active, loading, onFinish]);
 
   return (
     <div className="walker">
@@ -157,7 +157,7 @@ export default function Walk({ active, onFinish }) {
             src="/walk.webm"
             muted
             playsInline
-            preload="auto"
+            preload={loading ? "metadata" : "auto"}
             aria-hidden="true"
           />
           <canvas ref={surface} aria-hidden="true" />

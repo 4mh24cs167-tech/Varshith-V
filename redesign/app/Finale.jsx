@@ -1,4 +1,5 @@
 "use client";
+import ContactForm from "./ContactForm";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -68,10 +69,13 @@ export default function Finale({ email, github, linkedin }) {
           <a href={"mailto:" + email}>
             <span ref={address}>{email}</span> <ArrowUpRight />
           </a>
-          <button type="button" onClick={copy} aria-live="polite">
-            {feedback === "Copied" ? <Check size={15} /> : <Copy size={15} />}
-            {feedback || "Copy email"}
-          </button>
+          <div className="end-buttons">
+            <ContactForm email={email} />
+            <button type="button" onClick={copy} aria-live="polite">
+              {feedback === "Copied" ? <Check size={15} /> : <Copy size={15} />}
+              {feedback || "Copy email"}
+            </button>
+          </div>
         </div>
         <div className="end-links">
           <a target="_blank" rel="noreferrer" href={linkedin}>

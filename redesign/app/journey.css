@@ -158,23 +158,6 @@
 .journey-action svg {
   color: var(--trace);
 }
-.action-words {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--soft);
-  font-size: clamp(16px, 1.8vw, 30px);
-}
-.action-words span + span::before {
-  content: "";
-  margin-right: 14px;
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  vertical-align: middle;
-  background: var(--trace);
-  transform: rotate(45deg);
-}
 .journey-nav {
   position: absolute;
   bottom: 4svh;
@@ -294,6 +277,18 @@
   .journey-ready .school-line::before {
     animation: join-schools 0.92s 0.22s ease-in-out both;
   }
+  .journey-ready .school-line::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--glint);
+    box-shadow: 0 0 15px 4px var(--trace);
+    pointer-events: none;
+    animation: pass-grades 0.92s 0.22s ease-in-out both;
+  }
   .journey-ready .school-line li {
     animation: journey-arrival 0.6s calc(0.19s + var(--order) * 0.24s) ease-out
       both;
@@ -333,6 +328,19 @@
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+@keyframes pass-grades {
+  from {
+    top: 16%;
+    opacity: 0;
+  }
+  10%, 82% {
+    opacity: 1;
+  }
+  to {
+    top: 84%;
+    opacity: 0;
   }
 }
 @keyframes join-schools {
@@ -436,7 +444,7 @@
     align-self: center;
     text-align: center;
   }
-  .journey-stage:not([data-page="0"]) :is(.scene-label, .action-words) {
+  .journey-stage:not([data-page="0"]) .scene-label {
     justify-content: center;
   }
   .journey-drawing {
@@ -544,8 +552,5 @@
 @media (prefers-reduced-motion: reduce) {
   #journey {
     height: 100svh;
-  }
-  .journey-stage:not([data-page="0"]) .journey-action {
-    display: none;
   }
 }

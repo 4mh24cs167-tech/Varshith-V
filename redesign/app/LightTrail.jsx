@@ -57,14 +57,24 @@ export default function LightTrail() {
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       if (!width || !height) return;
-      const ratio = Math.min(1.5, devicePixelRatio);
+      const ratio = Math.min(
+        width < 640 ? 1.2 : 1.5,
+        1500 / width,
+        devicePixelRatio,
+      );
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.globalCompositeOperation = "lighter";
       route = curve(width, height);
     }
+    let previous = 0;
     function draw(now) {
+      if (width < 720 && now - previous < 25) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
+      previous = now;
       if (!route) resize();
       if (!route) return;
       const { samples, length } = route;
@@ -87,15 +97,19 @@ export default function LightTrail() {
       // hundreds of overlapping strokes and bright seams along the curve.
       const first = Math.max(0, distance - tail);
       const end = Math.min(length, distance);
-      const steps = Math.max(1, Math.ceil((end - first) / 5));
+      const steps = Math.max(
+        1,
+        Math.ceil((end - first) / (width < 640 ? 8 : 5)),
+      );
       const strip = [];
       for (let i = 0; i <= steps; i++) {
-        const d = first + (end - first) * i / steps;
+        const d = first + ((end - first) * i) / steps;
         const [x, y] = point(d);
         const [ax, ay] = point(d - 4);
         const [bx, by] = point(d + 4);
         const taper = Math.max(0, 1 - (distance - d) / tail) ** 1.45;
-        const radius = 0.5 * scale * taper / Math.max(1, Math.hypot(bx - ax, by - ay));
+        const radius =
+          (0.5 * scale * taper) / Math.max(1, Math.hypot(bx - ax, by - ay));
         strip.push([x, y, (ay - by) * radius, (bx - ax) * radius]);
       }
       ctx.globalAlpha = 1;

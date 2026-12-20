@@ -511,55 +511,6 @@
   color: var(--gold);
   margin-top: 22px;
 }
-@media (min-width: 966px) and (max-width: 1280px) {
-  nav {
-    gap: 16px;
-    font-size: 12px;
-    letter-spacing: 0.07em;
-  }
-  .brand span {
-    display: none;
-  }
-}
-@media (max-width: 800px) {
-  nav {
-    gap: 12px;
-    font-size: 11px;
-    letter-spacing: 0.04em;
-  }
-}
-@media (max-width: 540px) {
-  nav {
-    gap: 8px;
-    font-size: 10px;
-    letter-spacing: 0.02em;
-  }
-  .brand svg {
-    width: 56px;
-  }
-}
-@media (max-width: 410px) {
-  nav {
-    gap: 6px;
-    font-size: 10px;
-    letter-spacing: 0;
-  }
-  .brand svg {
-    width: 48px;
-  }
-}
-@media (max-width: 365px) {
-  nav {
-    gap: 5px;
-    font-size: 9px;
-  }
-  .socials {
-    gap: 0;
-  }
-  .socials button:last-child {
-    width: 23px;
-  }
-}
 @media (aspect-ratio > 11/10) {
   .fame-back {
     bottom: 6svh;

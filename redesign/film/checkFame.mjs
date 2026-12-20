@@ -28,7 +28,7 @@ try {
       document.querySelector("#awards").getBoundingClientRect().top,
       document.querySelector(".fame-doors").style.getPropertyValue("--swing"),
       document.querySelector(".fame-description strong").textContent,
-      document.querySelector("nav .current")?.textContent,
+      document.querySelector("header a[aria-current]")?.textContent,
     ]);
   console.log(await status());
   const to = async (f) =>
@@ -96,8 +96,8 @@ try {
         const box = (s) => document.querySelector(s).getBoundingClientRect();
         return [
           document.documentElement.scrollWidth,
-          box("nav").x - box(".brand").right,
-          box(".socials").x - box("nav").right,
+          Math.min(box("nav").left,box(".socials").left) - box(".brand").right,
+          Math.max(box(".socials").left - box("nav").right,box("nav").left - box(".socials").right),
           box(".fame-footer").top - box(".fame-display").bottom,
         ];
       }),

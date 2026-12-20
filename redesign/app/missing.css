@@ -1,0 +1,199 @@
+.missing-frame {
+  --tone: #ff3a32;
+  --ground: #09070c;
+  --title: #ff4035;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 51% 52% at 50% 48%, #86121799, transparent),
+    var(--ground);
+}
+[data-theme="light"] .missing-frame {
+  --ground: #faf3e8;
+  --title: #c81d25;
+  --tone: #b90d20;
+  background:
+    radial-gradient(ellipse 55% 60%, #ffcc986e, transparent), var(--ground);
+}
+.frame-credit {
+  padding: 0 var(--gap);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(62px, 10svh, 95px);
+  border-top: 2px solid var(--red);
+}
+.frame-credit small {
+  font-size: clamp(11px, 1vw, 18px);
+  display: inline-flex;
+  gap: 13px;
+  align-items: center;
+}
+.frame-credit small:before {
+  content: "";
+  height: 6px;
+  width: 6px;
+  background: var(--tone);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--tone);
+}
+.missing-shot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 275px;
+  border-block: 1px solid color-mix(in srgb, var(--white) 15%, transparent);
+  background: linear-gradient(100deg, #ff836703, #ff754709 45%, #fff0 53%);
+}
+.missing-shot:before,
+.missing-shot:after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -32px;
+  width: calc(100% + 64px);
+  height: 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 14px,
+    transparent 14px 30px
+  );
+  opacity: 0.2;
+  animation: film-advance 1.55s cubic-bezier(0.23, 0.61, 0.26, 1) both;
+}
+.missing-shot:after {
+  top: auto;
+  bottom: 9px;
+}
+@keyframes film-advance {
+  from {
+    background-position: -420px 0;
+  }
+}
+.frame-number {
+  display: flex;
+  justify-content: center;
+  font-size: min(57vw, 69svh);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  padding: 0 0.04em 0 0;
+  user-select: none;
+}
+.frame-number b {
+  color: var(--title);
+  background: linear-gradient(175deg, var(--title) 16%, #d70e28 66%, #590318);
+  background-clip: text;
+  color: transparent;
+  animation: frame-drop 0.85s cubic-bezier(0.17, 0.8, 0.28, 1) both;
+}
+.frame-number b:nth-child(2) {
+  animation-delay: 0.15s;
+  -webkit-text-stroke: clamp(2px, 0.5vw, 9px) var(--title);
+  background: none;
+}
+.frame-number b:last-child {
+  animation-delay: 0.28s;
+}
+.missing-shot img {
+  position: absolute;
+  top: 50%;
+  height: min(57svh, 53vw);
+  width: auto;
+  translate: 0 -50%;
+  filter: drop-shadow(0 10px 14px #0c010477);
+  animation: frame-focus 1s 0.48s cubic-bezier(0.17, 0.8, 0.28, 1) both;
+}
+@keyframes frame-drop {
+  from {
+    opacity: 0;
+    translate: 0 -130%;
+  }
+  70% {
+    translate: 0 4%;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes frame-focus {
+  from {
+    opacity: 0;
+    scale: 0.65;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.frame-copy {
+  text-align: center;
+  padding: clamp(19px, 4svh, 72px) 16px clamp(26px, 6svh, 95px);
+  animation: frame-focus 0.72s 0.65s both;
+}
+.frame-copy h1 {
+  position: static;
+  transform: none;
+  margin: 0 auto 0.55em;
+  width: auto;
+  height: auto;
+  text-transform: uppercase;
+  font-size: clamp(30px, min(6.8vw, 7.5svh), 100px);
+  line-height: 1;
+}
+.frame-copy h1 span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.frame-copy div {
+  display: flex;
+  justify-content: center;
+  gap: clamp(17px, 3vw, 55px);
+  align-items: center;
+}
+.frame-copy a {
+  min-height: 44px;
+  font-size: clamp(13px, 1.3vw, 18px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 690px) and (orientation: portrait) {
+  .missing-shot img {
+    height: 60vw;
+    top: 52%;
+  }
+  .frame-number {
+    font-size: 59vw;
+  }
+  .frame-copy {
+    padding-bottom: 12svh;
+  }
+  .missing-frame {
+    grid-template-rows: auto 1fr auto;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .missing-shot {
+    min-height: 152px;
+  }
+  .frame-number {
+    font-size: 53svh;
+  }
+  .missing-shot img {
+    height: 42svh;
+  }
+  .frame-copy {
+    padding: 10px 0;
+  }
+  .frame-credit {
+    height: 46px;
+  }
+}

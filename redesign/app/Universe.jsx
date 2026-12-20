@@ -1,4 +1,5 @@
 "use client";
+import { skills } from "./toolSkills";
 import { useRef, useState } from "react";
 import { useCrossing } from "./useCrossing";
 import LightTrail from "./LightTrail";
@@ -123,6 +124,7 @@ function Logo({ id, color = "currentColor" }) {
 
 export default function Universe({ children, onScene }) {
   const host = useRef(null);
+  const [reading, setReading] = useState(null);
   const [active, setActive] = useState(0);
   useCrossing(host, groups.length, setActive, onScene);
   function go(index) {
@@ -197,16 +199,51 @@ export default function Universe({ children, onScene }) {
                       "--from-y": (54 - y) * 0.38 + "svh",
                     }}
                   >
-                    <div className="block">
+                    <button
+                      type="button"
+                      className="block"
+                      aria-label={label + ": " + skills[id]}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType === "mouse") setReading(id);
+                      }}
+                      onPointerLeave={(e) => {
+                        if (e.pointerType === "mouse") setReading(null);
+                      }}
+                      onFocus={(e) => {
+                        if (e.target.matches(":focus-visible")) setReading(id);
+                      }}
+                      onBlur={() => setReading(null)}
+                      onClick={(e) =>
+                        setReading(
+                          e.detail === 0 ||
+                            e.nativeEvent.pointerType === "mouse"
+                            ? id
+                            : reading === id
+                              ? null
+                              : id,
+                        )
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") setReading(null);
+                      }}
+                    >
                       <div aria-hidden="true" className="symbol" data-logo={id}>
                         <Logo id={id} color={color} />
                       </div>
                       <span>{label}</span>
-                    </div>
+                    </button>
                   </div>
                 );
               })}
             </div>
+            {groups[active].tools.map(([label, id]) =>
+              id === reading ? (
+                <div role="status" className="skill-note" key={id}>
+                  <b>{label}</b>
+                  {skills[id]}
+                </div>
+              ) : null,
+            )}
             <div className="switch" role="group" aria-label="Explore tools">
               {groups.map((g, i) => (
                 <button

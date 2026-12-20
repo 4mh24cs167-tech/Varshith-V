@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState, useLayoutEffect } from "react";
-import { ArrowDown, ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowRight, Gamepad2 } from "lucide-react";
+import Play, { matches } from "./Play";
+import Field from "./Field";
 import JourneyArt from "./JourneyArt";
 
 const schools = [
@@ -14,24 +16,7 @@ const schools = [
     "CGPA",
   ],
 ];
-const chapters = [
-  { name: "Education", action: "Beyond the code" },
-  {
-    name: "Volleyball",
-    action: "Serve the ball",
-    words: ["Serve", "Set", "Spike"],
-  },
-  {
-    name: "Hockey",
-    action: "Shoot at goal",
-    words: ["Dribble", "Pass", "Strike"],
-  },
-  {
-    name: "Gaming",
-    action: "Light up the controls",
-    words: ["Play", "Pause", "Replay"],
-  },
-];
+const chapters = ["Education", "Volleyball", "Hockey", "Gaming"];
 
 function Education({ ready }) {
   const line = useRef(null);
@@ -79,7 +64,7 @@ export default function Journey() {
     touch = useRef(null);
   const [step, setStep] = useState(0),
     [ready, setReady] = useState(false),
-    [replay, setReplay] = useState(0);
+    [game, setGame] = useState(0);
   useLayoutEffect(() => {
     const el = root.current,
       stage = el.querySelector(".journey-stage");
@@ -92,7 +77,6 @@ export default function Journey() {
       if (next === active) return;
       active = next;
       setStep(next);
-      setReplay(0);
     }
     function measure() {
       top = el.offsetTop;
@@ -157,8 +141,8 @@ export default function Journey() {
       reduced.removeEventListener("change", measure);
     };
   }, []);
-  const current = chapters[step];
-  const act = () => (step ? setReplay((n) => n + 1) : move.current(1));
+  const current = matches[step];
+  const act = () => (step ? setGame(step) : move.current(1));
   return (
     <section
       id="journey"
@@ -188,35 +172,52 @@ export default function Journey() {
               {step ? "Beyond the code" : "My journey"}
             </small>
             <h2>
-              {current.name}
+              {chapters[step]}
               <span>.</span>
             </h2>
             {step === 0 ? (
               <Education ready={ready} />
             ) : (
-              <p className="action-words">
-                {current.words.map((w) => (
-                  <span key={w}>{w}</span>
-                ))}
-              </p>
+              <p className="challenge-copy">{current.text}</p>
             )}
           </div>
-          <button className="journey-action" onClick={act}>
-            {current.action}
-            {step ? <RotateCcw size={16} /> : <ArrowRight size={17} />}
+          <button
+            aria-haspopup={step ? "dialog" : undefined}
+            className="journey-action"
+            onClick={act}
+          >
+            {current?.action ?? "Beyond the code"}
+            {step ? <Gamepad2 size={16} /> : <ArrowRight size={17} />}
           </button>
         </div>
-        <JourneyArt step={step} ready={ready} replay={replay} />
+        <div className="journey-visual">
+          <JourneyArt step={step} ready={ready} />
+          {step > 0 && (
+            <button
+              key={step}
+              className="game-poster"
+              onClick={act}
+              aria-label={current.action}
+              aria-haspopup="dialog"
+            >
+              <Field step={step} preview manual={!!game} />
+              <span>
+                <Gamepad2 />
+                {current.title}
+              </span>
+            </button>
+          )}
+        </div>
         <div className="journey-nav">
           <div role="group" aria-label="Journey stops">
             {chapters.map((c, i) => (
               <button
-                key={c.name}
+                key={c}
                 data-step={i}
                 onClick={() => move.current(i)}
                 aria-current={step === i ? "step" : undefined}
               >
-                <i /> {c.name}
+                <i /> {c}
               </button>
             ))}
           </div>
@@ -225,6 +226,7 @@ export default function Journey() {
           </a>
         </div>
       </div>
+      {game > 0 && <Play step={game} close={() => setGame(0)} />}
     </section>
   );
 }

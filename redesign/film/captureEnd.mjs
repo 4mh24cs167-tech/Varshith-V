@@ -93,7 +93,7 @@ try {
     if (!ff.stdin.write(Buffer.from(data, "base64")))
       await once(ff.stdin, "drain");
     if (n % 40 === 0)
-      console.log(n, await page.locator("nav .current").innerText());
+      console.log(n, await page.locator("header a[aria-current]").first().textContent());
   }
   ff.stdin.end();
   console.log("Exported", await done);

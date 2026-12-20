@@ -120,6 +120,7 @@ try {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(130);
     await shot("home-" + width);
+    await page.locator(".menu-toggle").click();
     await page.locator("nav a[href='#stack']").click();
     await page.waitForTimeout(180);
     await shot("stack-" + width);

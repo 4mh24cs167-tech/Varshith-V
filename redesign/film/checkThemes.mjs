@@ -27,18 +27,19 @@ try {
   await page.evaluate(()=>document.fonts.ready);
   await shot("light");
   await page.locator('nav button').click();
-  await shot("contact");
+  await shot("menu");
   await page.keyboard.press("Escape");
   for (const [width,height] of [[1280,720],[768,1024],[440,800],[390,844],[320,568]]) {
     await page.setViewportSize({width,height});
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.waitForTimeout(200);
     const fits = await page.evaluate(()=>{
-      const [a,b,c]=[".brand","nav",".socials"].map(s=>document.querySelector(s).getBoundingClientRect());
+      const [a,b,c]=[".brand","nav",".socials"].map(s=>document.querySelector(s).getBoundingClientRect()).sort((x,y)=>x.left-y.left);
       return a.right<=b.left && b.right<=c.left && c.right<=innerWidth;
     });
     assert.ok(fits,"Header overlap at "+width);
     await shot("light-"+width);
+    await page.locator(".menu-toggle").click();
     await page.locator('nav a[href="#stack"]').click();
     await page.waitForTimeout(340);
     await shot("stack-"+width);

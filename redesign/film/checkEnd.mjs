@@ -44,12 +44,13 @@ try {
     await shot(i, 1450);
     console.log(await page.locator(".journey-copy h2").innerText());
     await page.locator(".journey-action").click();
+    await page.locator(".mini-game[open] .close").click();
   }
   await page.locator(".journey-nav a").click();
   await shot("contact", 4050);
-  assert.equal(await page.locator("nav .current").innerText(), "CONTACT");
+  assert.equal(await page.locator("header .contact-link[aria-current]").innerText(), "CONTACT");
   assert.equal(
-    await page.locator(".end-email a").getAttribute("href"),
+    await page.locator(".end-email > a").getAttribute("href"),
     "mailto:varshithv252@gmail.com",
   );
   assert.equal(await page.locator(".end-links a").count(), 3);
@@ -80,8 +81,8 @@ try {
         const b = (s) => document.querySelector(s).getBoundingClientRect();
         return [
           document.documentElement.scrollWidth,
-          b("nav").left - b(".brand").right,
-          b(".socials").left - b("nav").right,
+          Math.min(b("nav").left,b(".socials").left) - b(".brand").right,
+          Math.max(b(".socials").left - b("nav").right,b("nav").left - b(".socials").right),
           b(".journey-nav").top - b(".journey-copy").bottom,
           b(".journey-copy").top - b("header").bottom,
         ].map(Math.round);
@@ -93,7 +94,7 @@ try {
     await go("contact");
     await shot("final-" + width, 300);
     if (width === 390) {
-      await page.locator(".socials button:last-child").click();
+      await page.locator(".menu-toggle").click();
       await page.locator('.section-shortcuts a[href="#journey"]').click();
       await page.waitForTimeout(1350);
       assert.equal(

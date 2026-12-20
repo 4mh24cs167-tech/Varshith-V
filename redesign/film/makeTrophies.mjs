@@ -284,46 +284,57 @@ try {
       }
       return g;
     }
-    window.render = (i, j) => {
+    window.render = (i, j, spin) => {
       if (j === 0) {
         scene.clear();
         scene.add(model(i));
       }
-      scene.children[0].rotation.y = Math.pow(j / 24, 1.55) * 1.46;
+      scene.children[0].rotation.y = spin
+        ? (j * Math.PI) / 32
+        : Math.pow(j / 24, 1.55) * 1.46;
       renderer.render(scene, camera);
       return renderer.domElement.toDataURL().split(",")[1];
     };
   });
-  for (let i = 0; i < 5; i++) {
-    const frames = [],
-      size = 360;
-    for (let j = 0; j < 25; j++) {
-      const image = Buffer.from(
-        await page.evaluate(([i, j]) => window.render(i, j), [i, j]),
-        "base64",
-      );
-      if (!j)
-        await sharp(image)
-          .webp({ quality: 94 })
-          .toFile("public/fame/award-" + i + ".webp");
-      frames.push({
-        input: await sharp(image).resize(size).png().toBuffer(),
-        left: (j % 5) * size,
-        top: Math.floor(j / 5) * size,
-      });
+  for (const spin of [true, false]) {
+    if (!spin && process.argv.includes("--spin-only")) continue;
+    const side = spin ? 8 : 5;
+    for (let i = 0; i < 5; i++) {
+      const frames = [],
+        size = spin ? 280 : 360;
+      for (let j = 0; j < side * side; j++) {
+        const image = Buffer.from(
+          await page.evaluate(
+            ([i, j, spin]) => window.render(i, j, spin),
+            [i, j, spin],
+          ),
+          "base64",
+        );
+        if (!j && !spin)
+          await sharp(image)
+            .webp({ quality: 94 })
+            .toFile("public/fame/award-" + i + ".webp");
+        frames.push({
+          input: await sharp(image).resize(size).png().toBuffer(),
+          left: (j % side) * size,
+          top: Math.floor(j / side) * size,
+        });
+      }
+      const sheet = sharp({
+        create: {
+          width: size * side,
+          height: size * side,
+          channels: 4,
+          background: "#00000000",
+        },
+      }).composite(frames);
+      const result = await sheet
+        .webp({ quality: spin ? 80 : 88 })
+        .toFile(
+          (spin ? "public/fame/spin-" : "public/fame/turn-") + i + ".webp",
+        );
+      console.log(i, result.size);
     }
-    const sheet = sharp({
-      create: {
-        width: size * 5,
-        height: size * 5,
-        channels: 4,
-        background: "#00000000",
-      },
-    }).composite(frames);
-    const result = await sheet
-      .webp({ quality: 88 })
-      .toFile("public/fame/turn-" + i + ".webp");
-    console.log(i, result.size);
   }
 } finally {
   await browser.close();

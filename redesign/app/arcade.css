@@ -1,0 +1,650 @@
+/* The wireframe is the first beat of the reveal. The live court takes its place. */
+.journey-stage[data-page="2"],
+.mini-game[data-match="2"] {
+  --accent: #62ecff;
+  --haze: #00398066;
+}
+.journey-stage[data-page="3"],
+.mini-game[data-match="3"] {
+  --accent: #f99aff;
+  --haze: #8100d447;
+}
+.journey-stage[data-page="1"],
+.mini-game[data-match="1"] {
+  --accent: #ffbf53;
+  --haze: #fd56252b;
+}
+.journey-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.journey-visual .journey-drawing {
+  display: block;
+  grid-area: 1/1;
+}
+.journey-stage:not([data-page="0"]) {
+  --trace: var(--accent);
+  --glint: #fff9e2;
+  --fog: var(--haze);
+}
+[data-theme="light"] .journey-stage:not([data-page="0"]) {
+  --trace: #a32431;
+  --glint: #412043;
+  --fog: #ffe0d6;
+}
+.journey-stage:not([data-page="0"]) .journey-drawing {
+  opacity: 0;
+}
+.challenge-copy {
+  color: var(--soft);
+  font:
+    clamp(15px, 1.36vw, 24px)/1.52 Arial,
+    sans-serif;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+.journey-stage:not([data-page="0"]) .journey-action,
+.mini-game :is(.rematch, .shoot, .leave-game) {
+  background: var(--accent);
+  color: #120e18;
+  padding: 0 25px;
+  letter-spacing: 0.09em;
+  border: none;
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 700;
+  text-transform: uppercase;
+  min-height: 50px;
+  transition:
+    transform 0.22s,
+    filter 0.22s;
+}
+.journey-stage:not([data-page="0"]) .journey-action svg {
+  color: inherit;
+  width: 21px;
+  height: 21px;
+}
+.game-poster {
+  width: 97%;
+  grid-area: 1/1;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  box-shadow: 0 26px 70px -24px var(--haze);
+  transform: perspective(1400px) rotateY(-9deg) rotateZ(1.5deg);
+  transition: transform 0.48s;
+}
+.game-poster::before {
+  position: absolute;
+  content: "";
+  inset: -3%;
+  border: 1px solid color-mix(in srgb, var(--trace) 56%, transparent);
+  pointer-events: none;
+}
+.game-poster > span {
+  position: absolute;
+  left: 4%;
+  bottom: -6%;
+  color: #0c0711;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 9px 16px;
+  font-size: clamp(12px, 1.1vw, 19px);
+  transform: skewX(-8deg);
+}
+.game-poster > span svg {
+  width: 20px;
+  height: 20px;
+}
+.game-poster:hover,
+.game-poster:focus-visible {
+  transform: perspective(1400px) scale(1.035);
+}
+.game-poster .arena {
+  pointer-events: none;
+}
+.journey-stage:not([data-page="0"]) .journey-action:hover,
+.mini-game :is(.shoot, .rematch, .leave-game):hover {
+  filter: brightness(1.14);
+  transform: translateY(-3px);
+}
+.journey-stage:not([data-page="0"]) .journey-action:active,
+.mini-game :is(.shoot, .rematch, .leave-game):active {
+  transform: scale(0.96);
+}
+/* Full-width play area with controls outside the flight path. */
+#journey .mini-game {
+  width: min(94vw, 111svh, 1040px);
+  max-width: 100%;
+  max-height: 98dvh;
+  border: 1px solid var(--rim);
+  background: var(--panel);
+  color: var(--white);
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 140px #0008;
+}
+#journey .mini-game::backdrop {
+  background: #080613dc;
+  backdrop-filter: blur(8px);
+}
+.mini-game .cabinet {
+  width: 100%;
+  padding: 0;
+  background: linear-gradient(122deg, var(--haze), transparent 45%);
+}
+.match-top,
+.match-bottom {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 36px);
+  padding: clamp(14px, 2.3svh, 32px) clamp(18px, 2.35vw, 42px);
+}
+.match-top small,
+.match-score span,
+.attempts,
+.keys,
+.match-bottom label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(12px, 1vw, 16px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.match-top small {
+  color: var(--accent);
+}
+[data-theme="light"] .match-top small {
+  color: #441631;
+}
+.match-top small svg {
+  height: 18px;
+}
+.match-top h2 {
+  letter-spacing: -0.02em;
+  font-size: clamp(28px, 5svh, 62px);
+  margin: 4px 0 0;
+}
+.match-score {
+  margin-left: auto;
+  text-align: center;
+}
+.match-score b {
+  font-size: clamp(28px, 5svh, 62px);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.97;
+}
+.match-score span {
+  justify-content: center;
+  margin-top: 4px;
+}
+.match-score em {
+  font-size: 0.66em;
+  color: var(--soft);
+  font-style: normal;
+}
+.mini-game .close {
+  position: static;
+  border: 1px solid var(--rim);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex: none;
+}
+.game-view {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.arena {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900/440;
+  overflow: hidden;
+  background: #170c25;
+}
+.arena svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.zones {
+  position: absolute;
+  display: flex;
+  inset: 0;
+  touch-action: manipulation;
+}
+.zones button {
+  flex: 1;
+  position: relative;
+  align-items: end;
+  padding: 0 0 3%;
+  cursor: crosshair;
+  outline-offset: -5px;
+}
+.zones button:focus-visible {
+  outline: 3px solid white;
+}
+.zones span,
+.keys kbd,
+.shoot kbd {
+  display: grid;
+  place-items: center;
+  padding: 0 0.38em;
+  height: 1.8em;
+  min-width: 1.9em;
+  font:
+    600 clamp(12px, 1.04vw, 16px)/1 Barlow,
+    sans-serif;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.zones span {
+  color: #fff;
+  position: absolute;
+  bottom: 9%;
+  background: #090c23b5;
+}
+.zones button:nth-child(2) span {
+  bottom: 25%;
+}
+.arena[data-step="2"] .zones button:nth-child(2) span {
+  bottom: 22%;
+}
+@media (hover: hover) {
+  .zones button:not(:only-child):hover {
+    background: linear-gradient(transparent 20%, #bdfdff18 70%, #78ffff40);
+    box-shadow: inset 0 -3px #abffff;
+  }
+  .zones button:hover span {
+    color: #0f0c25;
+    background: #b4ffff;
+  }
+}
+.arena[data-locked] .serve-guide,
+.arena[data-locked] .landing ellipse {
+  stroke: #8cff6b;
+  filter: drop-shadow(0 0 3px #02270a);
+}
+.arena[data-fired="true"] .serve-guide,
+.arena[data-fired="true"] .landing,
+.arena[data-fired="true"] .zones span {
+  opacity: 0;
+}
+.match-ball,
+.competitor,
+.shot-trail {
+  filter: drop-shadow(0 3px 4px #10083377);
+}
+.arena[data-step="3"] .shot-trail {
+  filter: drop-shadow(0 0 9px #29ffff);
+}
+.callout {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  translate: -50% -50%;
+  transform: rotate(-6deg) skewX(-6deg);
+  font-size: clamp(36px, 7vw, 100px);
+  white-space: nowrap;
+  text-transform: uppercase;
+  line-height: 0.92;
+  color: #fff4ec;
+  text-shadow:
+    3px 5px #bd2140,
+    5px 8px 1px #140c24;
+  pointer-events: none;
+}
+.callout.success {
+  color: #ffed66;
+  text-shadow:
+    3px 5px #a14c00,
+    5px 8px 1px #29132a;
+}
+.match-bottom {
+  justify-content: space-between;
+  min-height: 100px;
+}
+.match-bottom p,
+.results p {
+  font:
+    clamp(14px, 1.18vw, 20px)/1.35 Arial,
+    sans-serif;
+  margin-top: 9px;
+  text-wrap: balance;
+}
+.match-bottom label {
+  margin-top: 14px;
+  letter-spacing: 0.05em;
+}
+.match-bottom input {
+  accent-color: var(--red);
+}
+.attempts {
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.attempts i {
+  width: clamp(12px, 1.5vw, 25px);
+  height: 9px;
+  transform: skew(-16deg);
+  background: color-mix(in srgb, var(--white) 20%, transparent);
+}
+.attempts span {
+  margin-left: 8px;
+}
+.attempts i[data-outcome="yes"] {
+  background: #15cc91;
+}
+.attempts i[data-outcome="no"] {
+  background: #ff3a59;
+}
+.attempts i[data-outcome="now"] {
+  background: var(--white);
+}
+.keys {
+  gap: 6px;
+  color: var(--soft);
+}
+.keys kbd:first-child {
+  margin-left: 6px;
+}
+.mini-game .shoot,
+.mini-game .leave-game {
+  flex-shrink: 0;
+  gap: 14px;
+  font-size: 18px;
+}
+.results {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+  background: #080616c9;
+  backdrop-filter: blur(5px);
+  text-align: center;
+}
+.results > svg {
+  color: var(--accent);
+  height: 16%;
+  width: auto;
+}
+.results h3 {
+  font-size: clamp(30px, 6vw, 86px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 1% auto 0;
+}
+.results .rematch {
+  margin-top: 3%;
+}
+.game-voice {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-poster {
+    animation: load-court 0.75s 0.54s cubic-bezier(0.15, 0.78, 0.24, 1)
+      backwards;
+  }
+  .journey-ready .journey-stage:not([data-page="0"]) h2 {
+    animation: title-slam 0.62s cubic-bezier(0.17, 0.73, 0.2, 1) both;
+  }
+  .mini-game[open] {
+    animation: enter-court 0.44s cubic-bezier(0.15, 0.73, 0.18, 1) both;
+  }
+  .callout {
+    animation: point-won 0.52s var(--flight) both;
+  }
+  .arena[data-fired="true"] .shot-trail {
+    animation: trail-out 0.26s var(--flight) both;
+  }
+  .arena[data-step="3"][data-hit="true"] .competitor {
+    animation: trail-out 0.09s var(--flight) both;
+  }
+  .impact .spark {
+    animation: shatter 0.54s var(--flight) both;
+  }
+  .arena[data-hit="true"] .court-art {
+    animation: kick 0.36s var(--flight);
+  }
+  .sea-sparkle,
+  .coast-birds {
+    animation: sea-light 3s ease-in-out infinite alternate;
+  }
+  .thruster {
+    animation: thrust 0.23s infinite alternate;
+  }
+  .pin {
+    animation: beacon 0.54s infinite alternate ease-in-out;
+  }
+  .results {
+    animation: trail-out 0.32s reverse both;
+  }
+  .results h3 {
+    animation: title-slam 0.55s ease-out;
+  }
+}
+@keyframes load-court {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(52deg) rotateY(-22deg) scale(0.64);
+    clip-path: inset(45% 0);
+  }
+  to {
+    clip-path: inset(-15% -15%);
+  }
+}
+@keyframes title-slam {
+  from {
+    transform: translateX(-17%) skewX(-16deg);
+    opacity: 0;
+    letter-spacing: 0.09em;
+  }
+}
+@keyframes enter-court {
+  from {
+    opacity: 0.2;
+    transform: perspective(1500px) translateY(8%) rotateX(20deg) scale(0.7);
+  }
+}
+@keyframes point-won {
+  0% {
+    scale: 0.15;
+    opacity: 0;
+  }
+  32% {
+    scale: 1.35;
+    opacity: 1;
+  }
+  65% {
+    scale: 0.95;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes trail-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes shatter {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-114px);
+  }
+}
+@keyframes kick {
+  20% {
+    transform: scale(1.055) rotate(-0.7deg);
+  }
+  60% {
+    transform: scale(1.013) rotate(0.5deg);
+  }
+}
+@keyframes sea-light {
+  to {
+    opacity: 0.58;
+    transform: translateX(15px);
+  }
+}
+@keyframes thrust {
+  to {
+    opacity: 0.52;
+    transform: translateY(-10px);
+  }
+}
+@keyframes beacon {
+  to {
+    transform: translateY(-10px);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .journey-visual {
+    grid-row: 1;
+    width: 100%;
+  }
+  .game-poster {
+    width: min(90%, 57svh);
+    transform: rotate(-2deg);
+  }
+  .game-poster > span {
+    font-size: 10px;
+    bottom: -9%;
+    padding: 4px 10px;
+  }
+  .journey-stage:not([data-page="0"]) .journey-action {
+    min-height: 42px;
+    margin-top: 2svh;
+  }
+  .challenge-copy {
+    margin: auto;
+    font-size: clamp(13px, 2svh, 18px);
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #journey .mini-game {
+    width: 96vw;
+  }
+  .match-top {
+    padding: 19px 14px;
+    gap: 14px;
+  }
+  .match-top h2 {
+    font-size: clamp(24px, 7vw, 40px);
+  }
+  .match-top small {
+    font-size: 11px;
+  }
+  .match-top .close {
+    width: 38px;
+    height: 38px;
+  }
+  .match-bottom {
+    display: grid;
+    justify-items: stretch;
+    justify-content: stretch;
+    text-align: center;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+  .attempts,
+  .match-bottom label {
+    justify-content: center;
+  }
+  .keys,
+  .shoot kbd,
+  .zones span {
+    display: none;
+  }
+  .live.arena,
+  .game-view .arena {
+    aspect-ratio: 1.55;
+  }
+  .results .rematch {
+    min-height: 38px;
+  }
+  .match-bottom input {
+    width: 40%;
+  }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  #journey .mini-game {
+    width: min(94vw, 125svh);
+  }
+  .match-top,
+  .match-bottom {
+    padding: 5px 12px;
+    min-height: 50px;
+    gap: 10px;
+  }
+  .match-top small,
+  .keys,
+  .shoot kbd,
+  .match-score span,
+  .results > svg {
+    display: none;
+  }
+  .match-top h2,
+  .match-score b {
+    font-size: 22px;
+  }
+  .match-bottom p {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  .match-bottom .shoot,
+  .match-bottom .leave-game {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .match-top .close {
+    width: 36px;
+    height: 36px;
+  }
+  .game-poster {
+    width: min(95%, 100svh);
+  }
+  .journey-stage:not([data-page="0"]) .journey-action {
+    min-height: 36px;
+    margin-top: 10px;
+  }
+  .challenge-copy {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-poster {
+    transform: none;
+  }
+  .shot-trail,
+  .impact {
+    display: none;
+  }
+}

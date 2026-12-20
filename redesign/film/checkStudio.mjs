@@ -40,7 +40,11 @@ try {
     }, p);
     await shot(name);
   }
-  const go = (id) => page.locator('nav a[href="#' + id + '"]').click();
+  const go = async(id) => {
+    const link=page.locator("nav a[href=\"#"+id+"\"]:visible");
+    if(!(await link.count()))await page.locator(".menu-toggle").click();
+    await link.click();
+  };
   await go("about");
   await shot("about");
   for (const p of [0.11, 0.25, 0.41, 0.6, 0.86]) await seek(p, p);
@@ -76,7 +80,7 @@ try {
     const fits = await page.evaluate(() => {
       const [a, b, c] = [".brand", "nav", ".socials"].map((s) =>
         document.querySelector(s).getBoundingClientRect(),
-      );
+      ).sort((x,y)=>x.left-y.left);
       return (
         a.right <= b.left &&
         b.right <= c.left &&

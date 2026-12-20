@@ -34,19 +34,9 @@
 [data-theme="light"] header.solid {
   background: #fffaf2f7;
 }
-[data-theme="light"] .brand span {
-  border-color: #35272c44;
-}
 [data-theme="light"] .socials .theme-toggle {
   border-color: #40263144;
   background: #fff9;
-}
-[data-theme="light"] .socials button:hover,
-[data-theme="light"] nav .current {
-  color: #171317;
-}
-[data-theme="light"] nav {
-  color: #52474b;
 }
 [data-theme="light"] .universe,
 [data-theme="light"] .space {
@@ -213,30 +203,15 @@
   }
 }
 @media (max-width: 540px) {
-  nav a[href="/resume.pdf"] {
-    display: none;
-  }
-  nav {
-    gap: 12px;
-    letter-spacing: 0.08em;
-  }
   header {
     padding-inline: 14px;
-  }
-}
-@media (max-width: 380px) {
-  nav button {
-    display: none;
   }
 }
 @media (max-width: 365px) {
   .brand svg {
     width: 65px;
   }
-  nav {
-    font-size: 11px;
-    gap: 9px;
-  }
+
   .socials {
     gap: 4px;
   }

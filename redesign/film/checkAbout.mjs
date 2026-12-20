@@ -19,8 +19,8 @@ try {
   await page.waitForSelector(".settled");
   const shot = (name) =>
     page.screenshot({ path: "proofs/about-" + name + ".jpg", quality: 90 });
-  await page.locator("nav a[href='#about']").click();
-  await page.waitForSelector("nav a.current[href='#about']");
+  await page.locator(".primary-links a[href='#about']").click();
+  await page.waitForSelector(".primary-links a.current[href='#about']");
   await page.waitForTimeout(1400);
   await shot("dark");
   assert.equal(await page.locator(".figures b").first().innerText(), "8.74");
@@ -56,7 +56,7 @@ try {
     const fits = await page.evaluate(() => {
       const [a, b, c] = [".brand", "nav", ".socials"].map((s) =>
         document.querySelector(s).getBoundingClientRect(),
-      );
+      ).sort((x,y)=>x.left-y.left);
       return a.right <= b.left && b.right <= c.left && c.right <= innerWidth;
     });
     assert.ok(fits, "Header overlap at " + width);
@@ -65,8 +65,8 @@ try {
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator("a.brand").click();
-  await page.locator("nav a[href='#about']").click();
-  await page.waitForSelector("nav a.current[href='#about']");
+  await page.locator(".primary-links a[href='#about']").click();
+  await page.waitForSelector(".primary-links a.current[href='#about']");
   assert.deepEqual(errors, []);
   console.log("About checks passed");
 } finally {

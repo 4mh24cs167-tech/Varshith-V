@@ -14,7 +14,7 @@ import {
 import { changeTheme } from "./Motion";
 import Wordmark from "./Wordmark";
 
-function ThemeToggle() {
+export function ThemeToggle() {
   const [light, setLight] = useState(false);
   useEffect(() => {
     setLight(document.documentElement.dataset.theme === "light");
@@ -83,7 +83,11 @@ export default function Navigation({ scene, github, linkedin }) {
   const current = (id) =>
     scene === id ? { "aria-current": "location", className: "current" } : {};
   const link = ([id, label]) => (
-    <a key={id} href={"#" + id} {...current(id)}>
+    <a
+      key={id}
+      href={id === "vovalyx" ? "/vovalyx" : "#" + id}
+      {...current(id)}
+    >
       {label}
     </a>
   );

@@ -93,12 +93,6 @@
   mix-blend-mode: multiply;
   opacity: 0.62;
 }
-[data-theme="light"] .portrait {
-  filter: drop-shadow(0 6px 16px #49304228);
-}
-[data-theme="light"] .portrait svg {
-  mask-image: linear-gradient(black 71%, #000b 79%, transparent 90%);
-}
 [data-theme="light"] .heading {
   color: #251f26;
 }

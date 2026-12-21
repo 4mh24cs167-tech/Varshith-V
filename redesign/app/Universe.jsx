@@ -3,7 +3,6 @@ import { skills } from "./toolSkills";
 import { useRef, useState } from "react";
 import { useCrossing } from "./useCrossing";
 import LightTrail from "./LightTrail";
-import Portrait from "./Portrait";
 import Embers from "./Embers";
 import { ArrowUp } from "lucide-react";
 
@@ -65,17 +64,17 @@ const groups = [
 // the vanishing point. The phone framing uses two narrow stacks per side.
 const slots = [
   [12, 38, 1.31, 12, -6, 14, 31],
-  [29, 31, 0.83, 24, 9, 28, 40],
+  [31, 31, 0.91, 22, 9, 34, 34],
   [18, 73, 0.93, 16, -11, 13, 73],
-  [23, 53, 0.83, 22, 6, 12, 52],
-  [32, 75, 0.79, 18, 12, 30, 67],
+  [27, 53, 0.96, 18, 6, 14, 52],
+  [36, 72, 0.9, 17, 12, 33, 67],
   [7, 59, 0.62, 27, 7, 31, 82],
-  [77, 24, 1.06, -15, 10, 70, 31],
-  [69, 43, 0.79, -23, 8, 76, 48],
-  [88, 40, 1.15, -17, 13, 88, 40],
-  [72, 68, 0.77, -25, 9, 69, 73],
-  [85, 61, 0.93, -15, -7, 88, 62],
-  [83, 80, 0.87, -13, 9, 88, 82],
+  [72, 28, 1.06, -15, 10, 66, 31],
+  [71, 48, 0.93, -19, 8, 82, 51],
+  [88, 40, 1.15, -17, 13, 86, 34],
+  [65, 70, 0.87, -21, 9, 66, 66],
+  [85, 61, 0.93, -15, -7, 87, 68],
+  [83, 80, 0.87, -13, 9, 69, 82],
 ];
 
 function Logo({ id, color = "currentColor" }) {
@@ -148,7 +147,6 @@ export default function Universe({ children, onScene }) {
             <div className="stars" />
             <Embers />
             <LightTrail />
-            <Portrait />
           </div>
           <section className="tools" aria-label="Tech stack" inert>
             <div

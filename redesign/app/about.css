@@ -404,17 +404,3 @@
     transform: none;
   }
 }
-@supports (animation-timeline: scroll()) {
-  @media (max-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference) {
-    .portrait svg {
-      animation: portrait-frame auto ease-in-out both;
-      animation-timeline: scroll(root block);
-      animation-range: 303svh 329svh;
-    }
-  }
-}
-@keyframes portrait-frame {
-  to {
-    transform: translateY(3%) scale(0.79);
-  }
-}

@@ -68,13 +68,13 @@ try {
   await page.locator(".scroll").click();
   await page.waitForTimeout(1800);
   await shot("space");
-  const checkPortrait = async () => {
+  const checkStack = async () => {
     assert.equal(
       await page.locator(".signature, .scanner, .landing, .projection").count(),
       0,
     );
-    const photo = page.locator(".portrait image");
-    assert.equal(await photo.getAttribute("href"), "/varshith.webp");
+    assert.equal(await page.locator(".stack-world .portrait").count(), 0);
+    assert.equal(await page.locator(".tools .block").count(), 12);
     assert.equal(
       await page
         .locator(".stack-world")
@@ -82,7 +82,7 @@ try {
       "1",
     );
   };
-  await checkPortrait();
+  await checkStack();
   const light = () =>
     page.locator(".trail").evaluate((el) => el.toDataURL().slice(-1500));
   const first = await light();
@@ -91,17 +91,17 @@ try {
   await page.getByRole("button", { name: "Development" }).click();
   await page.waitForTimeout(1850);
   await shot("code");
-  await checkPortrait();
+  await checkStack();
   await page.getByRole("button", { name: "Platforms" }).click();
   await page.waitForTimeout(1850);
   await shot("platforms");
-  await checkPortrait();
+  await checkStack();
   await page.locator(".tools .up").click();
   await page.waitForTimeout(1500);
   assert.equal(await page.evaluate(() => window.scrollY), 0);
   await page.locator(".scroll").click();
   await page.waitForTimeout(1550);
-  await checkPortrait();
+  await checkStack();
   await shot("return");
   await page.locator(".tools .up").click();
   await page.waitForTimeout(1100);
@@ -124,7 +124,7 @@ try {
     await page.locator("nav a[href='#stack']").click();
     await page.waitForTimeout(180);
     await shot("stack-" + width);
-    await checkPortrait();
+    await checkStack();
     assert.equal(await page.locator(".point").count(), 12);
   }
   console.log("Checks done");

@@ -28,9 +28,8 @@ try {
     );
     await page.waitForTimeout(750);
     const state = await page.evaluate(() => {
-      const portrait = document.querySelector(".portrait");
       const world = document.querySelector(".stack-world");
-      const box = portrait.getBoundingClientRect();
+      const box = document.querySelector(".heading").getBoundingClientRect();
       return {
         center: (box.left + box.width / 2) / innerWidth,
         top: box.top / innerHeight,
@@ -39,7 +38,7 @@ try {
         opacity: Number(getComputedStyle(world).opacity),
         hero: document.querySelector(".hero").inert,
         removed: !document.querySelector(
-          ".signature, .scanner, .landing, .projection",
+          ".stack-world .portrait, .signature, .scanner, .landing, .projection",
         ),
       };
     });

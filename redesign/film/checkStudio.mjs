@@ -40,9 +40,15 @@ try {
     }, p);
     await shot(name);
   }
-  const go = async(id) => {
-    const link=page.locator("nav a[href=\"#"+id+"\"]:visible");
-    if(!(await link.count()))await page.locator(".menu-toggle").click();
+  const go = async (id) => {
+    if (id === "vovalyx")
+      return page.evaluate(() =>
+        document
+          .getElementById("vovalyx")
+          .scrollIntoView({ behavior: "instant" }),
+      );
+    const link = page.locator('nav a[href="#' + id + '"]:visible');
+    if (!(await link.count())) await page.locator(".menu-toggle").click();
     await link.click();
   };
   await go("about");
@@ -78,9 +84,9 @@ try {
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(250);
     const fits = await page.evaluate(() => {
-      const [a, b, c] = [".brand", "nav", ".socials"].map((s) =>
-        document.querySelector(s).getBoundingClientRect(),
-      ).sort((x,y)=>x.left-y.left);
+      const [a, b, c] = [".brand", "nav", ".socials"]
+        .map((s) => document.querySelector(s).getBoundingClientRect())
+        .sort((x, y) => x.left - y.left);
       return (
         a.right <= b.left &&
         b.right <= c.left &&

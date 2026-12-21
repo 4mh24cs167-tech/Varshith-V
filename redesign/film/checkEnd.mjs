@@ -50,7 +50,7 @@ try {
   await shot("contact", 4050);
   assert.equal(await page.locator("header .contact-link[aria-current]").innerText(), "CONTACT");
   assert.equal(
-    await page.locator(".end-email > a").getAttribute("href"),
+    await page.locator('.end-email > a[href^="mailto:"]').getAttribute("href"),
     "mailto:varshithv252@gmail.com",
   );
   assert.equal(await page.locator(".end-links a").count(), 3);

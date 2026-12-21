@@ -15,7 +15,7 @@ function alignMonitor(stage, studio, width, height) {
   const sx = (size * 0.409) / width;
   const sy = (size * 0.237) / height;
   // Crop to the screen's aspect ratio before pulling back, preserving
-  // the aspect ratio of the portrait even on a tall phone.
+  // the aspect ratio of the backdrop even on a tall phone.
   const scale = Math.max(sx, sy);
   const cropX = 50 * (1 - sx / scale);
   const cropY = 50 * (1 - sy / scale);

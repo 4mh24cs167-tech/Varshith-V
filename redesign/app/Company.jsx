@@ -46,16 +46,16 @@ export default function Company() {
             Co-founder <em>&amp;</em> CTO
           </h3>
           <p>
-            I co-founded Vovalyx and lead engineering. We build web apps and
-            business software around how people work.
+            I’m one of six co-founders at Vovalyx in Mysuru. I lead engineering.
+            We build web apps and business software around how people work.
           </p>
           <p>
             I work across the stack, from the screens people use to the APIs and
             databases behind them.
           </p>
           <div className="company-links">
-            <a href="https://www.vovalyx.in/" target="_blank" rel="noreferrer">
-              Visit Vovalyx <ArrowUpRight size={18} />
+            <a href="/vovalyx">
+              Explore Vovalyx <ArrowUpRight size={18} />
             </a>
             <a href="#projects">
               My projects <ArrowDown size={16} />

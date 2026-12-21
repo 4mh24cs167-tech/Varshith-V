@@ -76,6 +76,14 @@ export default function Finale({ email, github, linkedin }) {
               {feedback || "Copy email"}
             </button>
           </div>
+          <a
+            className="studio-brief"
+            href="https://www.vovalyx.in/contact.html"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Need a team? Send a brief to Vovalyx <ArrowUpRight size={16} />
+          </a>
         </div>
         <div className="end-links">
           <a target="_blank" rel="noreferrer" href={linkedin}>
@@ -103,6 +111,26 @@ export default function Finale({ email, github, linkedin }) {
         <div>
           <small>Location</small>
           <strong>Mysuru, India</strong>
+        </div>
+        <div className="studio-links">
+          <small>Studio</small>
+          <a href="https://www.vovalyx.in/" target="_blank" rel="noreferrer">
+            Vovalyx.in ↗
+          </a>
+          <a
+            href="https://www.vovalyx.in/contact.html"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Start a project ↗
+          </a>
+          <a
+            href="https://www.vovalyx.in/careers.html"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open roles ↗
+          </a>
         </div>
         <a href="#home">
           Back to top <ArrowUp size={17} />

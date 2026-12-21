@@ -15,7 +15,7 @@ import { changeTheme } from "./Motion";
 import Wordmark from "./Wordmark";
 
 export function ThemeToggle() {
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   useEffect(() => {
     setLight(document.documentElement.dataset.theme === "light");
   }, []);

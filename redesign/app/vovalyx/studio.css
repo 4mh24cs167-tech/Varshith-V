@@ -1400,3 +1400,125 @@
     padding-inline: 8px;
   }
 }
+
+/* Daytime interiors */
+[data-theme="light"] .vv-page {
+  --office: url(/studio/headquarters-day.webp);
+}
+[data-theme="light"] :is(.vv-hq, .vv-board, .vv-hiring) {
+  --text: inherit;
+  --line: inherit;
+  --accent: inherit;
+  color: var(--white);
+  background: var(--surface);
+}
+[data-theme="light"] .vv-room {
+  background:
+    linear-gradient(0deg, #fffaf2eb, transparent 19%),
+    linear-gradient(90deg, #fffcf7 3%, #fffbf4e8 34%, transparent 72%),
+    var(--office) 63% center/cover;
+}
+[data-theme="light"] :is(.vv-doors, .vv-lift) i {
+  background:
+    repeating-linear-gradient(90deg, #fff6 0 1px, transparent 1px 12%),
+    linear-gradient(115deg, #e2dcd3, #fffdf8 50%, #d2cbc1);
+  border-right-color: #bf182b;
+}
+[data-theme="light"] :is(.vv-doors, .vv-opening, .vv-boardroom) img {
+  filter: brightness(0.2);
+}
+[data-theme="light"] .vv-executive img {
+  filter: drop-shadow(3px 3px 6px #50281833);
+}
+[data-theme="light"] .vv-credit {
+  text-shadow:
+    0 1px 4px #fff,
+    0 1px 12px #fff;
+}
+[data-theme="light"] .vv-portraits button {
+  background: #fffaf3;
+  color: var(--white);
+}
+[data-theme="light"] .vv-portraits button::before {
+  background: linear-gradient(transparent 31%, #fffaf3 59%);
+}
+[data-theme="light"] .vv-portraits button[aria-pressed="true"]::before {
+  background: linear-gradient(transparent 31%, #ffede7 59%, #fff9f4);
+}
+[data-theme="light"] .vv-portraits button:not([aria-pressed="true"]) img {
+  filter: grayscale(0.6);
+}
+[data-theme="light"] .vv-portraits button > span {
+  color: var(--accent);
+}
+[data-theme="light"] .vv-portraits b {
+  color: white;
+}
+[data-theme="light"] .vv-portraits em {
+  color: var(--text);
+}
+[data-theme="light"] .vv-boardroom {
+  background-image: url(/studio/boardroom-day.webp);
+}
+[data-theme="light"] .vv-boardroom img {
+  left: 73%;
+  top: 38%;
+}
+[data-theme="light"] .vv-board::after {
+  background: linear-gradient(
+    90deg,
+    #fffaf4 5%,
+    #fffaf4e8 30%,
+    transparent 63%
+  );
+}
+[data-theme="light"] .vv-board dl {
+  background: #fffaf4df;
+}
+[data-theme="light"] .vv-hiring::before {
+  background:
+    linear-gradient(0deg, #fffbf3 0%, #fffbf3e8 34%, transparent 80%),
+    linear-gradient(90deg, #fffbf3 10%, #fffbf3ed 40%, #fffbf322),
+    var(--office) 80% center/cover;
+}
+[data-theme="light"] .vc-lot:where(:not([data-chosen="true"]):not(:hover)) {
+  --roof: #fff5e4;
+  --west: #ddc8b4;
+  --east: #a5b8c4;
+  --lip: #fefcf8;
+  --sign: #b3402e;
+}
+[data-theme="light"] .vc-map button:not([aria-pressed="true"]):not(:hover) {
+  background: #fffdf7;
+  color: #202630;
+  border-color: #8a7362;
+  box-shadow: 0 3px 6px #38200422;
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-theme="light"] .vv-hq .vv-room {
+    background:
+      linear-gradient(#fffaf3 24%, #fffaf3ed 41%, transparent 67%),
+      linear-gradient(55deg, #fffaf3 3%, transparent 32%),
+      var(--office) 77% bottom/auto 72% no-repeat;
+  }
+}
+@media (max-width: 760px) {
+  [data-theme="light"] .vv-board::after {
+    background: linear-gradient(transparent 34vw, #fffaf3 67vw);
+  }
+  [data-theme="light"] .vv-hiring::before {
+    background:
+      linear-gradient(#fffaf3c9, #fffaf3f5 38%),
+      var(--office) center/cover;
+  }
+}
+[data-theme="light"] .vc-map {
+  --city-paving: #f9edda;
+  --city-lawn: #b2cba1;
+  --city-leaf: #589c68;
+  --city-shade: #286051;
+  --city-glass: #516b83;
+  --city-base: #bfaa97;
+  --city-road: #908b89;
+  --city-curb: #fff8ea;
+}

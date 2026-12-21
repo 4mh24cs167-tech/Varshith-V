@@ -16,6 +16,7 @@ try {
   p.on("response", (r) => {
     if (r.status() >= 400) console.log(r.url(), r.status());
   });
+  await p.addInitScript(() => localStorage.setItem('varshith-theme', 'dark'));
   await p.goto("http://127.0.0.1:3001/#projects", { timeout: 90000 });
   await p.waitForSelector(".guide canvas.ready", { timeout: 30000 });
   const shot = async (n) => {

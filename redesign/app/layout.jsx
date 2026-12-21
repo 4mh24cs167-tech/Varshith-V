@@ -55,14 +55,14 @@ const identity = {
 };
 export default function Layout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
           try {
-            if (localStorage.getItem("varshith-theme") === "light")
-              document.documentElement.dataset.theme = "light";
+            if (localStorage.getItem("varshith-theme") === "dark")
+              document.documentElement.dataset.theme = "dark";
           } catch {}
         `,
           }}

@@ -8,7 +8,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 try {
-  const page = await browser.newPage({viewport:{width:1280,height:720}});
+  const page = await browser.newPage({viewport:{width:1280,height:720},colorScheme:"dark"});
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", msg => { if(msg.type()==="error") errors.push(msg.text().slice(0,200)) });
@@ -16,11 +16,17 @@ try {
   await page.waitForSelector(".settled");
   const shot = async name => page.screenshot({path:"proofs/theme-"+name+".jpg",quality:92});
   const mode = () => page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme);
+  assert.equal(await mode(), "light");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.getByRole("button",{name:"Switch to dark mode"}).click();
+  await page.goto("http://127.0.0.1:3001/vovalyx");
+  assert.equal(await mode(),"dark");
+  await page.goto("http://127.0.0.1:3001/");
+  await page.waitForSelector(".settled");
   assert.equal(await mode(), "dark");
   await shot("dark");
   await page.getByRole("button",{name:"Switch to light mode"}).click();
   assert.equal(await mode(), "light");
-  await page.emulateMedia({reducedMotion:"reduce"});
   await page.reload();
   await page.waitForSelector(".settled");
   assert.equal(await mode(),"light");

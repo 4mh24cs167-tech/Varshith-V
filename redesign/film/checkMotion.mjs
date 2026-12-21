@@ -79,7 +79,7 @@ try {
   }
   await p.locator(".theme-toggle").click();
   await wait(950);
-  assert.equal(await p.locator("html").getAttribute("data-theme"), "light");
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
   await p.locator(".theme-toggle").click();
   await wait(900);
   await go("stack");

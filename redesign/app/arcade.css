@@ -648,3 +648,59 @@
     display: none;
   }
 }
+[data-theme="light"] #journey .mini-game {
+  box-shadow: 0 16px 66px #44291f38;
+  --haze: #efb49b38;
+}
+[data-theme="light"] #journey .mini-game::backdrop {
+  background: #e7dbce99;
+}
+[data-theme="light"] .results {
+  background: #fff9eddc;
+  color: #352430;
+}
+[data-theme="light"] .results > svg {
+  color: var(--trace);
+}
+[data-theme="light"] .court-art {
+  [id$="sky"] {
+    --top: #73c2e4;
+    --middle: #ffb397;
+    --bottom: #ffdf98;
+  }
+  [id$="sea"] {
+    --top: #238798;
+    --middle: #53bfbe;
+    --bottom: #c6ecdc;
+  }
+  [id$="sand"] {
+    --top: #ffdf9f;
+    --middle: #edac73;
+    --bottom: #cd815f;
+  }
+  [id$="field"] {
+    --top: #51bdb3;
+    --middle: #24799a;
+    --bottom: #204976;
+  }
+  [id$="space"] {
+    --top: #75a8eb;
+    --middle: #c88dda;
+    --bottom: #594c97;
+  }
+  linearGradient stop:first-child {
+    stop-color: var(--top);
+  }
+  linearGradient stop:nth-child(2) {
+    stop-color: var(--middle);
+  }
+  linearGradient stop:last-child {
+    stop-color: var(--bottom);
+  }
+  rect[fill="#050b25"] {
+    fill: #68acd2;
+  }
+  path[fill="#331854"] {
+    fill: #744b91;
+  }
+}

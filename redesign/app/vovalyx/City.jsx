@@ -73,11 +73,15 @@ function Building({ lot, lit, chosen, select }) {
     >
       <path
         d="M0 58L-102 1L0 -55L102 1Z"
-        fill="#141921"
+        fill="var(--city-paving, #141921)"
         stroke="var(--lip)"
         strokeWidth="1.7"
       />
-      <path d="M0 51L-90 1L0 -49L90 1Z" fill="#222731" stroke="#3f414e" />
+      <path
+        d="M0 51L-90 1L0 -49L90 1Z"
+        fill="var(--city-lawn, #222731)"
+        stroke="var(--city-curb, #3f414e)"
+      />
       <g
         className="vc-tower"
         style={{ "--rise-delay": (y - 163) * 1.55 + "ms" }}
@@ -123,8 +127,11 @@ function Building({ lot, lit, chosen, select }) {
         {[-1, 1].map((m) => (
           <g key={m} transform={`translate(${m * 69} 6)`}>
             <path d="M0 0V-21" stroke="#d7b290" strokeWidth="2" />
-            <path d="M0 -35L-8 -9 0 -5 8 -9Z" fill="#516663" />
-            <path d="M0 -35V-5L8 -9Z" fill="#203338" />
+            <path
+              d="M0 -35L-8 -9 0 -5 8 -9Z"
+              fill="var(--city-leaf, #516663)"
+            />
+            <path d="M0 -35V-5L8 -9Z" fill="var(--city-shade, #203338)" />
           </g>
         ))}
       </g>
@@ -142,18 +149,18 @@ function Model({ group, index, choose }) {
             height="11"
             patternUnits="userSpaceOnUse"
           >
-            <rect width="7" height="7" fill="#040811" />
+            <rect width="7" height="7" fill="var(--city-glass, #040811)" />
             <path d="M0 2H5" stroke="#d4e7fa" strokeWidth="2" opacity=".7" />
           </pattern>
         </defs>
         <path
           d="M460 84L916 333V353L460 603L4 353V333Z"
-          fill="#120e18"
+          fill="var(--city-base, #120e18)"
           stroke="#99514e"
         />
         <path
           d="M460 98L908 342 460 586 12 342Z"
-          fill="#080912"
+          fill="var(--city-road, #080912)"
           stroke="#ff6b52"
           strokeWidth="2"
         />

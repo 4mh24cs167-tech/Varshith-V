@@ -549,16 +549,20 @@
     transform: translateX(calc((var(--appear) - 1) * 15.54%));
   }
   .fame-back::after {
-      background-size: calc(45% + 55% * var(--appear)) 100%, 100% 100%;
-      background-repeat: no-repeat;
-      background-image:
+    background-size:
+      calc(45% + 55% * var(--appear)) 100%,
+      100% 100%;
+    background-repeat: no-repeat;
+    background-image:
       linear-gradient(90deg, #0f0b07 0%, #0f0b07cf 28%, transparent 66%),
       linear-gradient(transparent 73%, #0f0b07);
   }
   [data-theme="light"] .fame-back::after {
-      background-size: calc(45% + 55% * var(--appear)) 100%, 100% 100%;
-      background-repeat: no-repeat;
-      background-image:
+    background-size:
+      calc(45% + 55% * var(--appear)) 100%,
+      100% 100%;
+    background-repeat: no-repeat;
+    background-image:
       linear-gradient(90deg, #fff8e9 0%, #fff8e9df 27%, transparent 68%),
       linear-gradient(transparent 73%, #fff8e9);
   }
@@ -706,5 +710,116 @@
   .fame-enter,
   .fame-dust {
     display: none;
+  }
+}
+
+/* Keep the exact same portrait and stance in both halls. */
+[data-theme="light"] .fame-doors > div {
+  background: #faedda;
+}
+[data-theme="light"] .fame-doors img {
+  content: url(/fame/doors-day.webp);
+}
+[data-theme="light"] .fame-doors > div::after {
+  background: linear-gradient(90deg, #a4631e55, transparent 80%, #ffecac90);
+}
+[data-theme="light"] .fame-enter {
+  background: #fffcf3ed;
+  color: #653602;
+  border-color: #ab732e;
+}
+[data-theme="light"] .fame-back {
+  background: url(/fame/hall-day.webp) center/cover no-repeat;
+}
+[data-theme="light"] .fame-back img {
+  position: absolute;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  aspect-ratio: 1672/941;
+  left: 50%;
+  translate: -50% 0;
+  clip-path: polygon(
+    47.19% 12.43%,
+    47.01% 10.41%,
+    47.61% 7.65%,
+    48.74% 6.8%,
+    50.36% 6.06%,
+    51.73% 6.8%,
+    52.63% 8.82%,
+    52.51% 13.18%,
+    52.63% 14.98%,
+    51.73% 16.58%,
+    51.5% 19.66%,
+    52.39% 21.47%,
+    55.62% 24.12%,
+    56.4% 26.04%,
+    57.54% 37.09%,
+    57.95% 40.17%,
+    57.12% 47.5%,
+    55.86% 51.43%,
+    55.32% 53.13%,
+    55.86% 59.4%,
+    55.56% 64.19%,
+    55.44% 71.09%,
+    55.56% 79.49%,
+    55.2% 85.33%,
+    56.04% 89.9%,
+    55.92% 90.86%,
+    56.22% 93.62%,
+    55.8% 95.11%,
+    52.69% 95.11%,
+    52.03% 94.26%,
+    51.91% 91.82%,
+    51.56% 90.86%,
+    51.61% 87.78%,
+    50.9% 76.3%,
+    50.36% 69.39%,
+    50.06% 59.51%,
+    49.34% 72.26%,
+    48.33% 84.91%,
+    48.09% 90.22%,
+    47.79% 91.18%,
+    47.97% 93.62%,
+    47.49% 94.9%,
+    44.32% 95.11%,
+    43.66% 94.05%,
+    43.9% 92.14%,
+    44.38% 90.33%,
+    44.38% 87.89%,
+    44.98% 82.57%,
+    44.62% 68.97%,
+    44.5% 58.66%,
+    44.8% 51.12%,
+    42.88% 46.97%,
+    42.17% 41.23%,
+    42.82% 30.92%,
+    43.54% 25.93%,
+    44.38% 24.34%,
+    47.49% 22%,
+    48.44% 20.19%,
+    48.39% 18.7%,
+    47.79% 16.79%,
+    47.19% 15.52%
+  );
+}
+[data-theme="light"] .fame-back::before {
+  content: "";
+  position: absolute;
+  top: 91%;
+  left: 50%;
+  width: 30svh;
+  height: 7%;
+  translate: -50% 0;
+  background: radial-gradient(ellipse, #462609a1, transparent 70%);
+}
+@media (max-aspect-ratio: 11/10) {
+  [data-theme="light"] .fame-back img,
+  [data-theme="light"] .fame-back::before {
+    left: calc(50% + var(--appear) * 23%);
+    transform: none;
+  }
+  [data-theme="light"] .fame-back::before {
+    width: 20svh;
   }
 }

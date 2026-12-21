@@ -610,3 +610,9 @@
     visibility: hidden;
   }
 }
+[data-theme="light"] .guide-shadow {
+  background: radial-gradient(ellipse, #48291c88, transparent 69%);
+}
+[data-theme="light"] .display-base {
+  box-shadow: 0 3px 13px #ae654344;
+}

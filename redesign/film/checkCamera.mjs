@@ -15,6 +15,7 @@ try {
   page.on("response", (r) => {
     if (r.status() >= 400) errors.push(r.url());
   });
+  await page.addInitScript(() => localStorage.setItem('varshith-theme', 'dark'));
   await page.goto("http://127.0.0.1:3001/", { timeout: 90000 });
   await page.waitForSelector(".settled");
   const shot = (name) =>

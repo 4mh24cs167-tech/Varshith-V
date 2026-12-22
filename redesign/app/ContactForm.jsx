@@ -6,7 +6,7 @@ import { ArrowUpRight, Check, X, Send } from "lucide-react";
 export default function ContactForm({ email }) {
   const dialog = useRef(null);
   const [status, setStatus] = useState("idle");
-  const sending = status === "sending";
+  const sending = status === "sending" || status === "pending";
   function prepareEmail(event) {
     const link = event.currentTarget;
     const fields = new FormData(link.closest("form"));
@@ -22,7 +22,7 @@ export default function ContactForm({ email }) {
       "mailto:" +
       email +
       "?subject=" +
-      encodeURIComponent(fields.get("_subject")) +
+      encodeURIComponent(fields.get("subject")) +
       "&body=" +
       encodeURIComponent(body);
   }
@@ -32,7 +32,7 @@ export default function ContactForm({ email }) {
     if (sending) return;
     const form = event.currentTarget;
     const fields = new FormData(form);
-    if (fields.get("_honey")) return;
+    if (fields.get("botcheck")) return;
     for (const field of ["name", "email", "message"]) {
       const value = fields.get(field).trim();
       if (!value) {
@@ -43,10 +43,14 @@ export default function ContactForm({ email }) {
       }
       fields.set(field, value);
     }
-    fields.set("_url", window.location.origin + window.location.pathname);
+    if (!fields.get("access_key")) {
+      setStatus("unconfigured");
+      return;
+    }
     setStatus("sending");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 75000);
+    const pending = setTimeout(() => setStatus("pending"), 2500);
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -55,12 +59,8 @@ export default function ContactForm({ email }) {
         signal: controller.signal,
       });
       const data = await response.json();
-      if (!response.ok || !(data.success === true || data.success === "true")) {
-        setStatus(
-          /activat|confirm your/i.test(data?.message || "")
-            ? "activation"
-            : "error",
-        );
+      if (!response.ok || data.success !== true) {
+        setStatus("error");
         return;
       }
       form.reset();
@@ -68,6 +68,7 @@ export default function ContactForm({ email }) {
     } catch {
       setStatus("error");
     } finally {
+      clearTimeout(pending);
       clearTimeout(timer);
     }
   }
@@ -128,7 +129,7 @@ export default function ContactForm({ email }) {
           ) : (
             <form
               method="post"
-              action={"https://formsubmit.co/ajax/" + email}
+              action="https://api.web3forms.com/submit"
               onSubmit={send}
               aria-busy={sending}
               onInput={(e) => {
@@ -138,11 +139,20 @@ export default function ContactForm({ email }) {
             >
               <input
                 type="hidden"
-                name="_subject"
+                name="access_key"
+                value={
+                  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ||
+                  "d4e09977-d5a2-4aa5-ae32-ac32cab1b380"
+                }
+              />
+              <input
+                type="hidden"
+                name="subject"
                 value="New message from the Varshith V portfolio"
               />
               <input
-                name="_honey"
+                type="checkbox"
+                name="botcheck"
                 hidden
                 tabIndex={-1}
                 autoComplete="off"
@@ -186,13 +196,15 @@ export default function ContactForm({ email }) {
                 <Send size={16} />
               </button>
               <p className="form-feedback" role="status">
-                {sending
-                  ? "Waiting for confirmation. This can take up to 75 seconds."
-                  : status === "activation"
-                    ? "The form is awaiting email activation. You can email me directly below."
-                    : status === "error"
-                      ? "Delivery unconfirmed. Try again or open your email app below and send the prepared draft."
-                      : "FormSubmit forwards your message to my inbox."}
+                {status === "pending"
+                  ? "Still waiting for confirmation. Your draft is safe here."
+                  : sending
+                    ? "Submitting your message..."
+                    : status === "unconfigured"
+                      ? "Please use the email link below to send your draft."
+                      : status === "error"
+                        ? "Delivery unconfirmed. Open your email app below to send your draft."
+                        : "Your name, email and message go directly to my inbox."}
               </p>
               <a href={"mailto:" + email} onClick={prepareEmail}>
                 {email} <ArrowUpRight size={16} />

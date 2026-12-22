@@ -68,6 +68,11 @@ export default function Layout({ children }) {
         `,
           }}
         />
+        <link
+          rel="preconnect"
+          href="https://api.web3forms.com"
+          crossOrigin="anonymous"
+        />
       </head>
       <body>
         <script

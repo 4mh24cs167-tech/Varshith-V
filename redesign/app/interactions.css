@@ -49,6 +49,8 @@
   inset: 0;
   pointer-events: none;
   z-index: 3;
+  /* Keep transformed envelope flaps out of the dialog scroll area. */
+  overflow: clip;
   perspective: 840px;
 }
 .mail-cover i,
@@ -148,8 +150,21 @@
   }
 }
 #contact .message-dialog[open] {
-  overflow: auto;
-  scrollbar-gutter: stable both-edges;
+  overflow-y: auto;
+}
+@media (max-height: 760px) {
+  #contact .message-dialog > div {
+    padding: 20px 26px;
+  }
+  #contact .message-dialog form {
+    gap: 10px;
+  }
+  #contact .message-dialog h2 {
+    margin: 8px 0 14px;
+  }
+}
+#contact .message-dialog :is(form, label, input, textarea) {
+  min-width: 0;
 }
 #contact .message-dialog textarea {
   height: clamp(85px, 14svh, 140px);

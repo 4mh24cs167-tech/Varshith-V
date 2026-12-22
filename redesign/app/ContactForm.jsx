@@ -7,6 +7,26 @@ export default function ContactForm({ email }) {
   const dialog = useRef(null);
   const [status, setStatus] = useState("idle");
   const sending = status === "sending";
+  function prepareEmail(event) {
+    const link = event.currentTarget;
+    const fields = new FormData(link.closest("form"));
+    const body = [
+      fields.get("message"),
+      "",
+      fields.get("name"),
+      fields.get("email"),
+    ]
+      .join("\r\n")
+      .trim();
+    link.href =
+      "mailto:" +
+      email +
+      "?subject=" +
+      encodeURIComponent(fields.get("_subject")) +
+      "&body=" +
+      encodeURIComponent(body);
+  }
+
   async function send(event) {
     event.preventDefault();
     if (sending) return;
@@ -23,9 +43,10 @@ export default function ContactForm({ email }) {
       }
       fields.set(field, value);
     }
+    fields.set("_url", window.location.origin + window.location.pathname);
     setStatus("sending");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 16000);
+    const timer = setTimeout(() => controller.abort(), 75000);
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -165,13 +186,15 @@ export default function ContactForm({ email }) {
                 <Send size={16} />
               </button>
               <p className="form-feedback" role="status">
-                {status === "activation"
-                  ? "The form is awaiting email activation. You can email me directly below."
-                  : status === "error"
-                    ? "I couldn’t confirm submission. Your message is still here. Try again or email me directly."
-                    : "FormSubmit forwards your message to my inbox."}
+                {sending
+                  ? "Waiting for confirmation. This can take up to 75 seconds."
+                  : status === "activation"
+                    ? "The form is awaiting email activation. You can email me directly below."
+                    : status === "error"
+                      ? "Delivery unconfirmed. Try again or open your email app below and send the prepared draft."
+                      : "FormSubmit forwards your message to my inbox."}
               </p>
-              <a href={"mailto:" + email}>
+              <a href={"mailto:" + email} onClick={prepareEmail}>
                 {email} <ArrowUpRight size={16} />
               </a>
             </form>

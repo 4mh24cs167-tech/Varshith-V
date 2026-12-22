@@ -72,6 +72,9 @@ export default function ContactForm({ email }) {
         }}
       >
         <div>
+          <span className="mail-cover" aria-hidden="true">
+            <i />
+          </span>
           <button
             className="close"
             type="button"
@@ -86,7 +89,10 @@ export default function ContactForm({ email }) {
           </h2>
           {status === "accepted" ? (
             <div className="message-sent" role="status">
-              <Check size={30} />
+              <div className="mail-flight" aria-hidden="true">
+                <i />
+                <Check size={30} />
+              </div>
               <p>Thanks! Your message was submitted.</p>
               <button
                 className="send-cta"

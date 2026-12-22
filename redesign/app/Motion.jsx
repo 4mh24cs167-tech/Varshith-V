@@ -130,6 +130,7 @@ export function Motion() {
     const dot = pointer.current,
       bar = progress.current,
       main = dot.closest("main");
+    const portrait = main.querySelector(".end-person img");
     const word = main.querySelector("h1 svg");
     const mouse = matchMedia(
       "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
@@ -148,7 +149,11 @@ export function Motion() {
       focus = null;
       box = null;
       word.style.removeProperty("transform");
+      portrait?.style.removeProperty("transform");
+      magnet?.style.removeProperty("translate");
+      magnet = null;
     };
+    let magnet = null;
     function paint() {
       cursorFrame = 0;
       if (dot.hidden) return;
@@ -157,12 +162,34 @@ export function Motion() {
       dot.style.transform =
         "translate3d(" + (x + dx * 0.27) + "px," + (y + dy * 0.27) + "px,0)";
       dot.classList.toggle("at-link", !!focus);
+      const link = focus?.matches(".end-links a") ? focus : null;
+      if (magnet !== link) magnet?.style.removeProperty("translate");
+      magnet = link;
+      if (link) link.style.translate = -dx * 0.065 + "px " + -dy * 0.21 + "px";
+      if (portrait && scrollY + innerHeight > max - 50) {
+        const u = x / innerWidth - 0.5,
+          v = y / innerHeight - 0.5;
+        portrait.style.transform =
+          "perspective(1100px) translate3d(" +
+          u * 16 +
+          "px," +
+          v * 8 +
+          "px,0) rotateY(" +
+          u * 9 +
+          "deg) rotateX(" +
+          -v * 5 +
+          "deg)";
+      }
       if (scrollY < innerHeight * 0.55)
         word.style.transform =
-          "perspective(1250px) rotateY(" +
-          (x / innerWidth - 0.5) * 7 +
+          "perspective(1600px) translate3d(" +
+          (x / innerWidth - 0.5) * 20 +
+          "px," +
+          (y / innerHeight - 0.5) * 10 +
+          "px,10px) rotateY(" +
+          (x / innerWidth - 0.5) * 11 +
           "deg) rotateX(" +
-          (0.5 - y / innerHeight) * 6 +
+          (0.5 - y / innerHeight) * 13 +
           "deg)";
     }
     function track(e) {

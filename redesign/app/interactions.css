@@ -1,0 +1,170 @@
+.hero h1 svg,
+.end-person img {
+  transition: transform 0.28s ease-out;
+}
+.end-person img {
+  transform-origin: 50% 15%;
+}
+.end-links a {
+  transition:
+    translate 0.22s ease-out,
+    color 0.2s;
+}
+.walker {
+  -webkit-box-reflect: below calc(var(--size) * -0.031)
+    linear-gradient(transparent 84%, #0002 94%, #0006);
+}
+@supports (background-image: -moz-element(#walk-source)) {
+  .stage:has(#walk-source)::after {
+    content: "";
+    position: absolute;
+    bottom: var(--floor);
+    left: 50%;
+    height: var(--size);
+    aspect-ratio: 2/5;
+    pointer-events: none;
+    transform: translate(-50%, 96.9%) scaleY(-1);
+    background: -moz-element(#walk-source) center / contain no-repeat;
+    mask-image: linear-gradient(transparent 84%, #0002 94%, #0006);
+  }
+}
+.shadow::before {
+  content: "";
+  position: absolute;
+  inset: 0 -45% -155%;
+  background: radial-gradient(ellipse, #ff62312e, transparent 68%);
+  animation: sheen 6s ease-in-out infinite alternate;
+}
+@keyframes sheen {
+  from {
+    translate: -22% 0;
+    opacity: 0.35;
+  }
+  to {
+    translate: 22% 0;
+  }
+}
+.mail-cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  perspective: 840px;
+}
+.mail-cover i,
+.mail-cover:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(120deg, #c72d26, #882327);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+.mail-cover i {
+  background: linear-gradient(170deg, #f64e34, #93261f);
+  clip-path: polygon(0 0, 100% 0, 50% 53%);
+  transform-origin: top;
+}
+[open] .mail-cover i {
+  animation: unseal 0.52s ease-in both;
+}
+[open] .mail-cover:before {
+  animation: unfold 0.52s 0.27s ease-in-out both;
+}
+@keyframes unseal {
+  to {
+    transform: rotateX(110deg);
+    opacity: 0;
+  }
+}
+@keyframes unfold {
+  to {
+    transform: translateY(55%) rotateX(-90deg);
+    opacity: 0;
+  }
+}
+.mail-flight {
+  height: 86px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: var(--trace);
+}
+.mail-flight i {
+  position: absolute;
+  left: 14%;
+  top: 34%;
+  width: 66px;
+  height: 40px;
+  background: linear-gradient(
+    154deg,
+    #ff8060 46%,
+    #a22116 47% 54%,
+    #f44030 55%
+  );
+  animation: dispatch 1.65s ease-in-out both;
+}
+@keyframes dispatch {
+  0%,
+  12% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: rotate(0);
+  }
+  38%,
+  60%,
+  100% {
+    clip-path: polygon(0 26%, 100% 0, 29% 100%, 33% 57%);
+  }
+  42% {
+    transform: rotate(-16deg);
+  }
+  65% {
+    transform: translate(18cqw, 10px) rotate(25deg);
+  }
+  100% {
+    transform: translate(520px, -140px) rotate(-30deg);
+  }
+}
+.mail-flight {
+  container-type: inline-size;
+}
+.mail-flight svg {
+  animation: confirmed 0.4s 1.08s both;
+}
+@keyframes confirmed {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shadow::before,
+  .mail-flight svg {
+    animation: none;
+  }
+  .mail-cover,
+  .mail-flight i {
+    display: none;
+  }
+}
+#contact .message-dialog[open] {
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+}
+#contact .message-dialog textarea {
+  height: clamp(85px, 14svh, 140px);
+}
+#contact .message-dialog label {
+  line-height: 20px;
+}
+#contact .message-dialog .send-cta {
+  min-height: 46px;
+}
+#contact .message-dialog form a {
+  font-size: 17px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact .message-dialog[open] {
+    animation: none;
+  }
+}

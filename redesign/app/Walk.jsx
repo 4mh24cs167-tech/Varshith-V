@@ -144,7 +144,7 @@ export default function Walk({ active, loading, onFinish }) {
   }, [active, loading, onFinish]);
 
   return (
-    <div className="walker">
+    <div id="walk-source" className="walker">
       <img
         src="/walk-pose.webp"
         alt="Varshith V in a black suit"

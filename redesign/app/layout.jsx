@@ -10,6 +10,7 @@ import "./motion.css";
 import "./arcade.css";
 import "./navigation.css";
 import "./contact-form.css";
+import "./interactions.css";
 const site = "https://varshith-v.vercel.app/";
 const title = "Varshith V — Full-Stack Software Developer";
 const description =
